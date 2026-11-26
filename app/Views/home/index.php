@@ -13,12 +13,12 @@ use App\Core\Helpers;
             <p class="gj-hero-lead">
                 Temukan koleksi rumah mewah, villa tropis, dan hunian keluarga modern pilihan di kawasan terbaik Jakarta, BSD City, Bandung, hingga Bali — dilengkapi transparansi legalitas dan sistem pemesanan terintegrasi.
             </p>
-            <div class="d-flex flex-wrap gap-3">
-                <a href="/properti" class="btn btn-gj-brass px-4 py-3">
-                    Jelajahi Koleksi Hunian <i class="bi bi-arrow-right ms-2"></i>
+            <div class="d-flex flex-wrap gap-2 gap-sm-3 gj-hero-actions">
+                <a href="/properti" class="btn btn-gj-brass px-3 px-sm-4 py-2 py-sm-3">
+                    Jelajahi Hunian <i class="bi bi-arrow-right ms-1 ms-sm-2"></i>
                 </a>
-                <a href="/kpr" class="btn btn-gj-outline-light px-4 py-3">
-                    Simulasi Cicilan KPR
+                <a href="/kpr" class="btn btn-gj-outline-light px-3 px-sm-4 py-2 py-sm-3">
+                    Simulasi KPR
                 </a>
             </div>
         </div>
@@ -29,12 +29,12 @@ use App\Core\Helpers;
 <section class="gj-search-dock">
     <div class="container">
         <form action="/properti" method="GET" class="gj-search-card">
-            <div class="row g-3 align-items-center">
-                <div class="col-lg-3 gj-search-field">
+            <div class="row g-2 g-lg-3 align-items-center">
+                <div class="col-12 col-lg-3 gj-search-field">
                     <label for="heroKeyword">Kata Kunci / Kawasan</label>
                     <input type="text" id="heroKeyword" name="q" class="form-control" placeholder="Menteng, Pondok Indah, Canggu...">
                 </div>
-                <div class="col-lg-2 gj-search-field gj-search-divider ps-lg-4">
+                <div class="col-6 col-lg-2 gj-search-field gj-search-divider ps-lg-4">
                     <label for="heroCity">Kota</label>
                     <select id="heroCity" name="city" class="form-select">
                         <option value="">Semua Kota</option>
@@ -43,16 +43,16 @@ use App\Core\Helpers;
                         <?php endforeach; ?>
                     </select>
                 </div>
-                <div class="col-lg-3 gj-search-field gj-search-divider ps-lg-4">
-                    <label for="heroCategory">Kategori Properti</label>
+                <div class="col-6 col-lg-3 gj-search-field gj-search-divider ps-lg-4">
+                    <label for="heroCategory">Tipe Hunian</label>
                     <select id="heroCategory" name="category" class="form-select">
-                        <option value="">Semua Tipe Hunian</option>
+                        <option value="">Semua Tipe</option>
                         <?php foreach ($appConfig['categories'] as $cat): ?>
                             <option value="<?= Helpers::e($cat) ?>"><?= Helpers::e($cat) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
-                <div class="col-lg-2 gj-search-field gj-search-divider ps-lg-4">
+                <div class="col-7 col-lg-2 gj-search-field gj-search-divider ps-lg-4">
                     <label for="heroMaxPrice">Batas Harga</label>
                     <select id="heroMaxPrice" name="max_price" class="form-select">
                         <option value="">Semua Harga</option>
@@ -62,9 +62,9 @@ use App\Core\Helpers;
                         <option value="40000000000">&le; Rp 40 Miliar</option>
                     </select>
                 </div>
-                <div class="col-lg-2 d-grid">
-                    <button type="submit" class="btn btn-gj-primary py-3">
-                        <i class="bi bi-search me-1"></i> Temukan
+                <div class="col-5 col-lg-2 d-grid pt-2 pt-lg-0">
+                    <button type="submit" class="btn btn-gj-primary py-2 py-lg-3 d-inline-flex align-items-center justify-content-center gap-1 text-nowrap px-2">
+                        <i class="bi bi-search"></i><span>Temukan</span>
                     </button>
                 </div>
             </div>
@@ -73,24 +73,24 @@ use App\Core\Helpers;
 </section>
 
 <!-- Curated Featured Properties -->
-<section class="py-5 my-4">
+<section class="py-4 py-md-5 my-2 my-md-4">
     <div class="container">
-        <div class="row align-items-end justify-content-between mb-5 g-3">
+        <div class="row align-items-end justify-content-between mb-4 mb-md-5 g-3">
             <div class="col-lg-7">
-                <span class="eyebrow mb-2">Portofolio Pilihan</span>
+                <span class="eyebrow mb-1 mb-md-2">Portofolio Pilihan</span>
                 <h2 class="section-title mb-2">Koleksi Hunian Unggulan</h2>
                 <p class="section-subtitle mb-0">
                     Setiap kediaman dalam katalog Griya Jaya melalui kurasi ketat atas kualitas struktur bangunan, lokasi prestisius, serta kelengkapan legalitas sertifikat.
                 </p>
             </div>
             <div class="col-lg-auto">
-                <a href="/properti" class="btn btn-gj-outline px-4">
+                <a href="/properti" class="btn btn-gj-outline btn-sm px-3 px-md-4 py-2">
                     Lihat Seluruh Katalog <i class="bi bi-arrow-right ms-1"></i>
                 </a>
             </div>
         </div>
 
-        <div class="row g-4">
+        <div class="row g-3 g-md-4">
             <?php foreach ($featured as $item): ?>
                 <div class="col-md-6 col-lg-4">
                     <?php require VIEW_PATH . '/properties/_card.php'; ?>
@@ -101,9 +101,9 @@ use App\Core\Helpers;
 </section>
 
 <!-- Architectural Philosophy & Buying Experience -->
-<section class="py-5 bg-white border-top border-bottom">
-    <div class="container py-4">
-        <div class="row g-5 align-items-center">
+<section class="py-4 py-md-5 bg-white border-top border-bottom">
+    <div class="container py-2 py-md-4">
+        <div class="row g-4 g-lg-5 align-items-center">
             <div class="col-lg-6 fade-up">
                 <div class="gj-editorial-frame" style="aspect-ratio: 4 / 3;">
                     <img src="/assets/images/properties/interior-living.jpg" alt="Interior Ruang Keluarga Griya Jaya">

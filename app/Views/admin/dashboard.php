@@ -13,49 +13,49 @@ $catLabels = array_column($categories, 'category');
 $catCounts = array_map('intval', array_column($categories, 'total'));
 ?>
 
-<!-- Top Executive KPI Cards -->
-<div class="row g-3 mb-4">
-    <div class="col-sm-6 col-xl-3">
+<!-- Top Executive KPI Cards (2x2 compact grid on mobile) -->
+<div class="row g-2 g-sm-3 mb-4">
+    <div class="col-6 col-xl-3">
         <div class="kpi-card">
-            <div class="d-flex justify-content-between align-items-start">
-                <div class="kpi-label">Total Nilai Transaksi</div>
-                <span class="gj-status status-available"><i class="bi bi-graph-up-arrow"></i></span>
+            <div class="d-flex justify-content-between align-items-start gap-1">
+                <div class="kpi-label">Nilai Transaksi</div>
+                <span class="gj-status status-available d-none d-sm-inline-flex"><i class="bi bi-graph-up-arrow"></i></span>
             </div>
             <div class="kpi-value"><?= Helpers::shortRupiah($trxSummary['total_gmv']) ?></div>
-            <div class="small text-muted">Lunas: <strong class="text-dark"><?= Helpers::shortRupiah($trxSummary['realized_sales']) ?></strong></div>
+            <div class="kpi-sub text-muted">Lunas: <strong class="text-dark"><?= Helpers::shortRupiah($trxSummary['realized_sales']) ?></strong></div>
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-6 col-xl-3">
         <div class="kpi-card">
-            <div class="d-flex justify-content-between align-items-start">
+            <div class="d-flex justify-content-between align-items-start gap-1">
                 <div class="kpi-label">Unit Tersedia</div>
-                <span class="gj-status status-info"><i class="bi bi-houses"></i></span>
+                <span class="gj-status status-info d-none d-sm-inline-flex"><i class="bi bi-houses"></i></span>
             </div>
             <div class="kpi-value"><?= (int) $propStats['available'] ?> <span class="fs-6 fw-normal text-muted">/ <?= (int) $propStats['total'] ?></span></div>
-            <div class="small text-muted">Dipesan: <?= (int) $propStats['booked'] ?> &middot; Terjual: <?= (int) $propStats['sold'] ?></div>
+            <div class="kpi-sub text-muted">Dipesan: <?= (int) $propStats['booked'] ?> &middot; Terjual: <?= (int) $propStats['sold'] ?></div>
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-6 col-xl-3">
         <div class="kpi-card">
-            <div class="d-flex justify-content-between align-items-start">
-                <div class="kpi-label">Booking / Proses KPR</div>
-                <span class="gj-status status-booked"><i class="bi bi-receipt"></i></span>
+            <div class="d-flex justify-content-between align-items-start gap-1">
+                <div class="kpi-label">Booking / KPR</div>
+                <span class="gj-status status-booked d-none d-sm-inline-flex"><i class="bi bi-receipt"></i></span>
             </div>
             <div class="kpi-value"><?= (int) $trxSummary['active_bookings'] ?> <span class="fs-6 fw-normal text-muted">order</span></div>
-            <div class="small text-muted">Transaksi selesai: <?= (int) $trxSummary['completed_count'] ?> unit</div>
+            <div class="kpi-sub text-muted">Selesai: <?= (int) $trxSummary['completed_count'] ?> unit</div>
         </div>
     </div>
 
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-6 col-xl-3">
         <div class="kpi-card">
-            <div class="d-flex justify-content-between align-items-start">
-                <div class="kpi-label">Jadwal Survei Aktif</div>
-                <span class="gj-status status-pending"><i class="bi bi-calendar2-check"></i></span>
+            <div class="d-flex justify-content-between align-items-start gap-1">
+                <div class="kpi-label">Jadwal Survei</div>
+                <span class="gj-status status-pending d-none d-sm-inline-flex"><i class="bi bi-calendar2-check"></i></span>
             </div>
             <div class="kpi-value"><?= (int) $pendingVisits ?> <span class="fs-6 fw-normal text-muted">jadwal</span></div>
-            <div class="small text-muted">Menunggu &amp; terkonfirmasi bulan ini</div>
+            <div class="kpi-sub text-muted">Aktif &amp; terkonfirmasi</div>
         </div>
     </div>
 </div>
@@ -63,13 +63,13 @@ $catCounts = array_map('intval', array_column($categories, 'total'));
 <!-- Analytics Charts Row -->
 <div class="row g-4 mb-4">
     <div class="col-lg-8">
-        <div class="gj-card p-4 h-100">
-            <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="gj-card p-3 p-sm-4 h-100">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div>
                     <h2 class="h6 fw-semibold mb-0">Tren Nilai Penjualan Properti</h2>
                     <div class="small text-muted">Akumulasi nilai transaksi per bulan (dalam Miliar Rupiah)</div>
                 </div>
-                <a href="/admin/laporan" class="small text-decoration-none fw-semibold" style="color:var(--gj-forest);">Laporan Lengkap &rarr;</a>
+                <a href="/admin/laporan" class="small text-decoration-none fw-semibold text-nowrap" style="color:var(--gj-forest);">Laporan Lengkap &rarr;</a>
             </div>
             <div style="height: 270px;">
                 <canvas id="salesTrendChart"></canvas>

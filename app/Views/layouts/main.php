@@ -60,15 +60,15 @@ $metaDesc = $pageDescription ?? 'Griya Jaya Realty — Koleksi Hunian Eksklusif 
                 </li>
             </ul>
 
-            <div class="d-flex align-items-center gap-2">
+            <div class="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 mt-3 mt-lg-0 pt-3 pt-lg-0 border-top border-lg-0 gj-nav-actions">
                 <?php if ($currentUser): ?>
                     <?php if (in_array($currentUser['role'], ['admin', 'agent'], true)): ?>
-                        <a href="/admin" class="btn btn-gj-brass btn-sm px-3 py-2">
+                        <a href="/admin" class="btn btn-gj-brass btn-sm px-3 py-2 text-center">
                             <i class="bi bi-grid-1x2 me-1"></i> Panel Manajemen
                         </a>
                     <?php endif; ?>
                     <div class="dropdown">
-                        <button class="btn btn-gj-outline btn-sm px-3 py-2 dropdown-toggle d-inline-flex align-items-center gap-2 <?= $isTransparent ? 'btn-gj-outline-light' : '' ?>" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <button class="btn btn-gj-outline btn-sm px-3 py-2 w-100 w-lg-auto dropdown-toggle d-inline-flex align-items-center justify-content-center gap-2 <?= $isTransparent ? 'btn-gj-outline-light' : '' ?>" type="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-dark text-white" style="width:22px;height:22px;font-size:0.65rem;"><?= Helpers::e($currentUser['avatar_initials']) ?></span>
                             <span><?= Helpers::e(explode(' ', $currentUser['name'])[0]) ?></span>
                         </button>
@@ -91,8 +91,8 @@ $metaDesc = $pageDescription ?? 'Griya Jaya Realty — Koleksi Hunian Eksklusif 
                         </ul>
                     </div>
                 <?php else: ?>
-                    <a href="/login" class="btn btn-sm px-3 py-2 <?= $isTransparent ? 'btn-gj-outline-light' : 'btn-gj-outline' ?>">Masuk</a>
-                    <a href="/properti" class="btn btn-gj-primary btn-sm px-3 py-2">Cari Hunian</a>
+                    <a href="/login" class="btn btn-sm px-3 py-2 text-center <?= $isTransparent ? 'btn-gj-outline-light' : 'btn-gj-outline' ?>">Masuk</a>
+                    <a href="/properti" class="btn btn-gj-primary btn-sm px-3 py-2 text-center">Cari Hunian</a>
                 <?php endif; ?>
             </div>
         </div>
@@ -100,7 +100,7 @@ $metaDesc = $pageDescription ?? 'Griya Jaya Realty — Koleksi Hunian Eksklusif 
 </nav>
 
 <?php if (!empty($flashes)): ?>
-    <div class="position-fixed top-0 end-0 p-3 no-print" style="z-index: 1090; margin-top: 76px; max-width: 440px;">
+    <div class="position-fixed top-0 end-0 p-3 no-print" style="z-index: 1090; margin-top: 68px; max-width: min(440px, 100vw);">
         <?php foreach ($flashes as $flash): ?>
             <?php
             $alertClass = match ($flash['type']) {
@@ -124,16 +124,16 @@ $metaDesc = $pageDescription ?? 'Griya Jaya Realty — Koleksi Hunian Eksklusif 
 
 <footer class="gj-footer">
     <div class="container">
-        <div class="row g-5">
+        <div class="row g-4 g-lg-5">
             <div class="col-lg-4">
-                <a class="gj-brand-mark text-white mb-3" href="/">
-                    <img src="/assets/images/logo-griya-jaya.svg" alt="Logo Griya Jaya" class="gj-brand-logo" width="38" height="38">
+                <a class="gj-brand-mark text-white mb-2 mb-md-3" href="/">
+                    <img src="/assets/images/logo-griya-jaya.svg" alt="Logo Griya Jaya" class="gj-brand-logo" width="36" height="36">
                     <span class="gj-brand-text">
                         <span class="gj-brand-name text-white">Griya Jaya</span>
                         <span class="gj-brand-sub text-white-50">Private Realty</span>
                     </span>
                 </a>
-                <p class="small mt-3 mb-4" style="color: rgba(255,255,255,0.68); max-width: 340px;">
+                <p class="small mt-2 mt-md-3 mb-3 mb-md-4" style="color: rgba(255,255,255,0.68); max-width: 340px;">
                     Kurator hunian eksklusif Indonesia dengan transparansi legalitas SHM, konsultasi KPR terpercaya, serta layanan private viewing berstandar internasional.
                 </p>
                 <div class="d-flex gap-3">
@@ -145,7 +145,7 @@ $metaDesc = $pageDescription ?? 'Griya Jaya Realty — Koleksi Hunian Eksklusif 
 
             <div class="col-6 col-lg-2">
                 <h6>Portofolio</h6>
-                <ul class="list-unstyled d-flex flex-column gap-2">
+                <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
                     <li><a href="/properti?category=Rumah+Mewah">Rumah Mewah</a></li>
                     <li><a href="/properti?category=Villa+Tropis">Villa Tropis</a></li>
                     <li><a href="/properti?category=Rumah+Minimalis">Rumah Minimalis</a></li>
@@ -156,7 +156,7 @@ $metaDesc = $pageDescription ?? 'Griya Jaya Realty — Koleksi Hunian Eksklusif 
 
             <div class="col-6 col-lg-2">
                 <h6>Layanan</h6>
-                <ul class="list-unstyled d-flex flex-column gap-2">
+                <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
                     <li><a href="/properti">Katalog Hunian</a></li>
                     <li><a href="/kpr">Simulasi KPR</a></li>
                     <li><a href="/kontak">Private Viewing</a></li>
@@ -187,7 +187,7 @@ $metaDesc = $pageDescription ?? 'Griya Jaya Realty — Koleksi Hunian Eksklusif 
             </div>
         </div>
 
-        <div class="gj-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+        <div class="gj-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center text-center text-md-start gap-2">
             <div>&copy; <?= date('Y') ?> <?= Helpers::e($appConfig['company']['legal_name']) ?>. Seluruh hak cipta dilindungi.</div>
             <div class="text-white-50">Private Residences &amp; Luxury Real Estate Advisory</div>
         </div>

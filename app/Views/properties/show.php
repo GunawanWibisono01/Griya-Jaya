@@ -6,7 +6,7 @@ $statusMeta = Helpers::statusMeta('property_statuses', $property['status']);
 $gallery = $property['gallery'];
 $bookingFee = ((float) $property['price'] >= 10_000_000_000) ? 50_000_000 : 25_000_000;
 ?>
-<section style="padding-top: 106px; padding-bottom: 64px;">
+<section class="gj-detail-section">
     <div class="container">
         <!-- Breadcrumb -->
         <nav aria-label="breadcrumb" class="mb-3">
@@ -376,10 +376,10 @@ $bookingFee = ((float) $property['price'] >= 10_000_000_000) ? 50_000_000 : 25_0
 
         <!-- Related Residences -->
         <?php if (!empty($related)): ?>
-            <div class="mt-5 pt-5 border-top">
-                <span class="eyebrow mb-2">Rekomendasi Serupa</span>
-                <h2 class="section-title mb-4">Hunian Pilihan Lainnya</h2>
-                <div class="row g-4">
+            <div class="mt-4 mt-md-5 pt-4 pt-md-5 border-top">
+                <span class="eyebrow mb-1 mb-md-2">Rekomendasi Serupa</span>
+                <h2 class="section-title mb-3 mb-md-4">Hunian Pilihan Lainnya</h2>
+                <div class="row g-3 g-md-4">
                     <?php foreach ($related as $item): ?>
                         <div class="col-md-6 col-lg-4">
                             <?php require VIEW_PATH . '/properties/_card.php'; ?>
@@ -390,6 +390,25 @@ $bookingFee = ((float) $property['price'] >= 10_000_000_000) ? 50_000_000 : 25_0
         <?php endif; ?>
     </div>
 </section>
+
+<!-- Mobile Sticky Quick Action Bar (< 992px only) -->
+<div class="gj-mobile-cta-bar d-lg-none no-print">
+    <div class="container d-flex align-items-center justify-content-between gap-2">
+        <div class="min-w-0">
+            <div class="text-muted" style="font-size:0.65rem; letter-spacing:0.08em; text-transform:uppercase;">Harga Unit</div>
+            <div class="fw-bold tabular-nums text-truncate" style="font-size:0.98rem; color:var(--gj-forest);"><?= Helpers::shortRupiah($property['price']) ?></div>
+        </div>
+        <div class="d-flex gap-2 flex-shrink-0">
+            <a href="<?= Helpers::e($appConfig['company']['whatsapp_url']) ?>?text=<?= urlencode('Halo Pak Gunawan, saya tertarik dengan properti ' . $property['title'] . ' (' . $property['code'] . ').') ?>"
+               target="_blank" rel="noopener" class="btn btn-gj-outline btn-sm px-3 py-2">
+                <i class="bi bi-whatsapp text-success"></i>
+            </a>
+            <a href="#booking-section" class="btn btn-gj-primary btn-sm px-3 py-2">
+                Pesan Unit
+            </a>
+        </div>
+    </div>
+</div>
 
 <!-- Gallery Lightbox Modal -->
 <div class="modal fade" id="galleryLightboxModal" tabindex="-1" aria-hidden="true">

@@ -100,19 +100,19 @@ $navItems = [
     </div>
 
     <div class="admin-main">
-        <header class="admin-topbar no-print">
-            <div class="d-flex align-items-center gap-3">
-                <button class="btn btn-sm btn-outline-secondary d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMobileNav">
+        <header class="admin-topbar no-print gap-2">
+            <div class="d-flex align-items-center gap-2 gap-md-3 min-w-0">
+                <button class="btn btn-sm btn-outline-secondary d-lg-none flex-shrink-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminMobileNav" aria-label="Buka menu">
                     <i class="bi bi-list fs-5"></i>
                 </button>
-                <div>
-                    <div class="fw-semibold text-dark"><?= Helpers::e(explode(' — ', $pageTitle ?? 'Dashboard')[0]) ?></div>
-                    <div class="text-muted" style="font-size:0.76rem;"><?= Helpers::indoDate(date('Y-m-d')) ?> &middot; Griya Jaya Realty Management</div>
+                <div class="min-w-0">
+                    <div class="fw-semibold text-dark text-truncate" style="font-size:0.95rem;"><?= Helpers::e(explode(' — ', $pageTitle ?? 'Dashboard')[0]) ?></div>
+                    <div class="text-muted text-truncate" style="font-size:0.72rem;"><?= Helpers::indoDate(date('Y-m-d')) ?><span class="d-none d-sm-inline"> &middot; Griya Jaya Realty Management</span></div>
                 </div>
             </div>
-            <div class="d-flex align-items-center gap-2">
-                <a href="/admin/properti/tambah" class="btn btn-gj-primary btn-sm px-3 py-2">
-                    <i class="bi bi-plus-lg me-1"></i> Tambah Unit
+            <div class="d-flex align-items-center gap-2 flex-shrink-0">
+                <a href="/admin/properti/tambah" class="btn btn-gj-primary btn-sm px-2 px-sm-3 py-2 text-nowrap">
+                    <i class="bi bi-plus-lg"></i><span class="ms-1 d-none d-sm-inline">Tambah Unit</span><span class="ms-1 d-sm-none">Unit</span>
                 </a>
             </div>
         </header>

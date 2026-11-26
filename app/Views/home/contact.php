@@ -12,11 +12,11 @@ use App\Core\Helpers;
     </div>
 </section>
 
-<section class="py-5">
+<section class="py-4 py-md-5">
     <div class="container">
-        <div class="row g-5">
+        <div class="row g-4 g-lg-5">
             <div class="col-lg-5">
-                <div class="gj-card p-4 p-md-5 h-100">
+                <div class="gj-card p-3 p-sm-4 p-md-5 h-100">
                     <span class="eyebrow mb-2">Kontak Utama</span>
                     <h2 class="h4 font-serif mb-1"><?= Helpers::e($appConfig['company']['contact_person']) ?></h2>
                     <div class="small text-muted mb-3">Managing Director &amp; Principal Advisor &middot; <?= Helpers::e($appConfig['company']['legal_name']) ?></div>

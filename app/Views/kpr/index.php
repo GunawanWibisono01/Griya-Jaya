@@ -11,12 +11,12 @@ use App\Core\Helpers;
     </div>
 </section>
 
-<section class="py-5">
+<section class="py-4 py-md-5">
     <div class="container">
-        <div class="row g-4">
+        <div class="row g-3 g-md-4">
             <!-- Left: Interactive Controls -->
             <div class="col-lg-5">
-                <div class="gj-card p-4 p-md-5 h-100">
+                <div class="gj-card p-3 p-sm-4 p-md-5 h-100">
                     <h2 class="h5 font-serif mb-4">Parameter Pembiayaan</h2>
 
                     <div class="mb-3">

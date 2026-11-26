@@ -2,22 +2,33 @@
 use App\Core\Auth;
 use App\Core\Helpers;
 ?>
-<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-    <form action="/admin/transaksi" method="GET" class="d-flex flex-wrap gap-2">
-        <input type="text" name="q" class="form-control form-control-sm" style="width: 220px;" value="<?= Helpers::e($filters['q']) ?>" placeholder="Cari invoice, pembeli, unit...">
-        <select name="status" class="form-select form-select-sm" style="width: 180px;">
-            <option value="">Semua Status</option>
-            <?php foreach ($appConfig['transaction_statuses'] as $k => $v): ?>
-                <option value="<?= Helpers::e($k) ?>" <?= $filters['status'] === $k ? 'selected' : '' ?>><?= Helpers::e($v['label']) ?></option>
-            <?php endforeach; ?>
-        </select>
-        <button type="submit" class="btn btn-gj-primary btn-sm px-3">Filter</button>
-        <a href="/admin/transaksi" class="btn btn-gj-outline btn-sm">Reset</a>
-    </form>
-
-    <button type="button" class="btn btn-gj-brass btn-sm px-3" data-bs-toggle="modal" data-bs-target="#addManualTrxModal">
-        <i class="bi bi-plus-circle me-1"></i> Catat Penjualan Manual
-    </button>
+<div class="gj-card p-3 mb-4">
+    <div class="row g-2 align-items-center">
+        <div class="col-lg-9">
+            <form action="/admin/transaksi" method="GET" class="row g-2">
+                <div class="col-12 col-sm-5">
+                    <input type="text" name="q" class="form-control form-control-sm" value="<?= Helpers::e($filters['q']) ?>" placeholder="Cari invoice, pembeli, unit...">
+                </div>
+                <div class="col-7 col-sm-4">
+                    <select name="status" class="form-select form-select-sm">
+                        <option value="">Semua Status</option>
+                        <?php foreach ($appConfig['transaction_statuses'] as $k => $v): ?>
+                            <option value="<?= Helpers::e($k) ?>" <?= $filters['status'] === $k ? 'selected' : '' ?>><?= Helpers::e($v['label']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="col-5 col-sm-3 d-flex gap-1">
+                    <button type="submit" class="btn btn-gj-primary btn-sm flex-grow-1">Filter</button>
+                    <a href="/admin/transaksi" class="btn btn-gj-outline btn-sm">Reset</a>
+                </div>
+            </form>
+        </div>
+        <div class="col-lg-3 d-grid d-lg-flex justify-content-lg-end">
+            <button type="button" class="btn btn-gj-brass btn-sm px-3 text-nowrap" data-bs-toggle="modal" data-bs-target="#addManualTrxModal">
+                <i class="bi bi-plus-circle me-1"></i> Catat Penjualan Manual
+            </button>
+        </div>
+    </div>
 </div>
 
 <div class="gj-card overflow-hidden">
