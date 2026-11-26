@@ -143,8 +143,8 @@ function seedInitialData(PDO $pdo): void
     $users = [
         [
             'name' => 'Gunawan Wibisono',
-            'email' => 'admin@griyajaya.co.id',
-            'phone' => '+62 811 9880 1001',
+            'email' => 'pakgunz01@gmail.com',
+            'phone' => '0814-7712-0376',
             'password' => 'admin123',
             'role' => 'admin',
             'initials' => 'GW',

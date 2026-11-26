@@ -4,7 +4,7 @@ use App\Core\Helpers;
 
 $isTransparent = !empty($transparentHeader);
 $navClass = $isTransparent ? 'navbar-transparent' : 'navbar-solid';
-$metaDesc = $pageDescription ?? 'Griya Jaya Realty — Sistem Informasi Penjualan Rumah & Properti Eksklusif di Indonesia.';
+$metaDesc = $pageDescription ?? 'Griya Jaya Realty — Koleksi Hunian Eksklusif & Properti Pilihan di Indonesia.';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -14,13 +14,14 @@ $metaDesc = $pageDescription ?? 'Griya Jaya Realty — Sistem Informasi Penjuala
     <title><?= Helpers::e($pageTitle ?? 'Griya Jaya Realty') ?></title>
     <meta name="description" content="<?= Helpers::e($metaDesc) ?>">
     <meta name="csrf-token" content="<?= Helpers::e(Auth::csrfToken()) ?>">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo-griya-jaya.svg">
 
     <!-- Fonts: Playfair Display (Editorial Serif) + Plus Jakarta Sans (Clean Modern UI) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Bootstrap 5.3.3 & Bootstrap Icons -->
+    <!-- Core Stylesheets -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
@@ -32,7 +33,7 @@ $metaDesc = $pageDescription ?? 'Griya Jaya Realty — Sistem Informasi Penjuala
 <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top gj-navbar <?= $navClass ?>">
     <div class="container">
         <a class="navbar-brand gj-brand-mark" href="/">
-            <span class="gj-brand-monogram">GJ</span>
+            <img src="/assets/images/logo-griya-jaya.svg" alt="Logo Griya Jaya" class="gj-brand-logo" width="38" height="38">
             <span class="gj-brand-text">
                 <span class="gj-brand-name">Griya Jaya</span>
                 <span class="gj-brand-sub">Private Realty</span>
@@ -76,7 +77,7 @@ $metaDesc = $pageDescription ?? 'Griya Jaya Realty — Sistem Informasi Penjuala
                                 <div class="fw-semibold small"><?= Helpers::e($currentUser['name']) ?></div>
                                 <div class="text-muted" style="font-size:0.75rem;"><?= Helpers::e($currentUser['email']) ?></div>
                             </li>
-                            <li><a class="dropdown-item py-2 small" href="/akun"><i class="bi bi-person me-2"></i>Portal Klien & Pesanan</a></li>
+                            <li><a class="dropdown-item py-2 small" href="/akun"><i class="bi bi-person me-2"></i>Portal Klien &amp; Pesanan</a></li>
                             <?php if (in_array($currentUser['role'], ['admin', 'agent'], true)): ?>
                                 <li><a class="dropdown-item py-2 small" href="/admin"><i class="bi bi-speedometer2 me-2"></i>Dashboard Admin</a></li>
                             <?php endif; ?>
@@ -126,19 +127,19 @@ $metaDesc = $pageDescription ?? 'Griya Jaya Realty — Sistem Informasi Penjuala
         <div class="row g-5">
             <div class="col-lg-4">
                 <a class="gj-brand-mark text-white mb-3" href="/">
-                    <span class="gj-brand-monogram">GJ</span>
+                    <img src="/assets/images/logo-griya-jaya.svg" alt="Logo Griya Jaya" class="gj-brand-logo" width="38" height="38">
                     <span class="gj-brand-text">
                         <span class="gj-brand-name text-white">Griya Jaya</span>
                         <span class="gj-brand-sub text-white-50">Private Realty</span>
                     </span>
                 </a>
                 <p class="small mt-3 mb-4" style="color: rgba(255,255,255,0.68); max-width: 340px;">
-                    Kurator hunian eksklusif dan platform sistem informasi penjualan rumah modern dengan transparansi legalitas SHM, konsultasi KPR, dan layanan private viewing berstandar internasional.
+                    Kurator hunian eksklusif Indonesia dengan transparansi legalitas SHM, konsultasi KPR terpercaya, serta layanan private viewing berstandar internasional.
                 </p>
                 <div class="d-flex gap-3">
-                    <a href="/kontak" aria-label="Instagram"><i class="bi bi-instagram fs-5"></i></a>
-                    <a href="/kontak" aria-label="LinkedIn"><i class="bi bi-linkedin fs-5"></i></a>
-                    <a href="/kontak" aria-label="WhatsApp"><i class="bi bi-whatsapp fs-5"></i></a>
+                    <a href="<?= Helpers::e($appConfig['company']['whatsapp_url']) ?>" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp fs-5"></i></a>
+                    <a href="mailto:<?= Helpers::e($appConfig['company']['email']) ?>" aria-label="Email"><i class="bi bi-envelope fs-5"></i></a>
+                    <a href="tel:<?= Helpers::e($appConfig['company']['phone_raw']) ?>" aria-label="Telepon"><i class="bi bi-telephone fs-5"></i></a>
                 </div>
             </div>
 
@@ -165,19 +166,30 @@ $metaDesc = $pageDescription ?? 'Griya Jaya Realty — Sistem Informasi Penjuala
             </div>
 
             <div class="col-lg-4">
-                <h6>Kantor Pusat</h6>
-                <p class="small mb-2" style="color: rgba(255,255,255,0.72);">
+                <h6>Kontak Resmi</h6>
+                <p class="small mb-2 text-white fw-semibold">
+                    <?= Helpers::e($appConfig['company']['contact_person']) ?>
+                    <span class="d-block fw-normal" style="color: rgba(255,255,255,0.6);">Principal Advisor &middot; <?= Helpers::e($appConfig['company']['legal_name']) ?></span>
+                </p>
+                <p class="small mb-2" style="color: rgba(255,255,255,0.68);">
                     <?= Helpers::e($appConfig['company']['address']) ?>
                 </p>
-                <p class="small mb-1"><i class="bi bi-telephone me-2 text-warning"></i><?= Helpers::e($appConfig['company']['phone']) ?></p>
-                <p class="small mb-1"><i class="bi bi-whatsapp me-2 text-warning"></i><?= Helpers::e($appConfig['company']['whatsapp']) ?></p>
-                <p class="small mb-0"><i class="bi bi-envelope me-2 text-warning"></i><?= Helpers::e($appConfig['company']['email']) ?></p>
+                <p class="small mb-1">
+                    <a href="<?= Helpers::e($appConfig['company']['whatsapp_url']) ?>" target="_blank" rel="noopener">
+                        <i class="bi bi-whatsapp me-2 text-warning"></i><?= Helpers::e($appConfig['company']['whatsapp']) ?>
+                    </a>
+                </p>
+                <p class="small mb-0">
+                    <a href="mailto:<?= Helpers::e($appConfig['company']['email']) ?>">
+                        <i class="bi bi-envelope me-2 text-warning"></i><?= Helpers::e($appConfig['company']['email']) ?>
+                    </a>
+                </p>
             </div>
         </div>
 
         <div class="gj-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
-            <div>&copy; <?= date('Y') ?> <?= Helpers::e($appConfig['company']['legal_name']) ?>. Hak cipta dilindungi.</div>
-            <div class="text-white-50">Sistem Informasi Penjualan Rumah &middot; PHP 8 &amp; Bootstrap 5</div>
+            <div>&copy; <?= date('Y') ?> <?= Helpers::e($appConfig['company']['legal_name']) ?>. Seluruh hak cipta dilindungi.</div>
+            <div class="text-white-50">Private Residences &amp; Luxury Real Estate Advisory</div>
         </div>
     </div>
 </footer>

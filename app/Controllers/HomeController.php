@@ -26,7 +26,7 @@ class HomeController
         $favIds = Auth::check() ? Favorite::idsForUser((int) Auth::user()['id']) : [];
 
         View::render('home/index', [
-            'pageTitle' => 'Griya Jaya Realty — Hunian Eksklusif & Sistem Penjualan Properti Terpercaya',
+            'pageTitle' => 'Griya Jaya Realty — Koleksi Hunian Eksklusif & Properti Pilihan',
             'pageDescription' => 'Temukan koleksi rumah mewah, villa tropis, dan hunian modern pilihan di Jakarta, BSD, Bandung, dan Bali bersama Griya Jaya Realty.',
             'featured' => $featured,
             'latest' => $latest,

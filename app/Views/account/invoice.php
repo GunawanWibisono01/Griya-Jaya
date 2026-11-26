@@ -17,15 +17,15 @@ $st = Helpers::statusMeta('transaction_statuses', $trx['status']);
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-start border-bottom pb-4 mb-4 gap-3">
         <div>
             <div class="d-flex align-items-center gap-2 mb-2">
-                <span class="gj-brand-monogram">GJ</span>
+                <img src="/assets/images/logo-griya-jaya.svg" alt="Logo Griya Jaya" width="40" height="40">
                 <div>
                     <div class="font-serif fs-4 fw-semibold lh-1">Griya Jaya Realty</div>
                     <div class="text-muted text-uppercase" style="font-size:0.65rem; letter-spacing:0.2em;"><?= Helpers::e($appConfig['company']['legal_name']) ?></div>
                 </div>
             </div>
-            <div class="small text-muted" style="max-width: 380px;">
+            <div class="small text-muted" style="max-width: 390px;">
                 <?= Helpers::e($appConfig['company']['address']) ?><br>
-                Telp: <?= Helpers::e($appConfig['company']['phone']) ?> &middot; <?= Helpers::e($appConfig['company']['email']) ?>
+                Kontak: <?= Helpers::e($appConfig['company']['contact_person']) ?> &middot; <?= Helpers::e($appConfig['company']['phone']) ?> &middot; <?= Helpers::e($appConfig['company']['email']) ?>
             </div>
         </div>
         <div class="text-md-end">

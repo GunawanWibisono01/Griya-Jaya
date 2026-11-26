@@ -25,7 +25,7 @@ use App\Core\Helpers;
 
                         <div class="mb-3">
                             <label class="form-label" for="loginEmail">Alamat Email</label>
-                            <input type="email" id="loginEmail" name="email" class="form-control" required placeholder="nama@griyajaya.co.id">
+                            <input type="email" id="loginEmail" name="email" class="form-control" required placeholder="nama@email.com">
                         </div>
 
                         <div class="mb-4">
@@ -42,38 +42,13 @@ use App\Core\Helpers;
                         Belum memiliki akun klien? <a href="/register" class="fw-semibold text-decoration-none" style="color:var(--gj-forest);">Daftar di sini</a>
                     </div>
 
-                    <!-- Quick Demo Accounts for Easy Evaluation -->
-                    <div class="p-3 rounded border" style="background: var(--gj-surface-alt);">
-                        <div class="small fw-semibold mb-2"><i class="bi bi-key me-1 text-success"></i>Akun Demo Siap Pakai (Klik untuk Isi Otomatis)</div>
-                        <div class="d-grid gap-2">
-                            <button type="button" class="btn btn-sm btn-white bg-white border text-start d-flex justify-content-between align-items-center js-demo-fill"
-                                    data-email="admin@griyajaya.co.id" data-pass="admin123">
-                                <span class="small"><strong>Admin Panel</strong> &middot; admin@griyajaya.co.id</span>
-                                <span class="badge bg-dark">admin123</span>
-                            </button>
-                            <button type="button" class="btn btn-sm btn-white bg-white border text-start d-flex justify-content-between align-items-center js-demo-fill"
-                                    data-email="clarissa@griyajaya.co.id" data-pass="agen123">
-                                <span class="small"><strong>Agen Properti</strong> &middot; clarissa@griyajaya.co.id</span>
-                                <span class="badge bg-secondary">agen123</span>
-                            </button>
-                            <button type="button" class="btn btn-sm btn-white bg-white border text-start d-flex justify-content-between align-items-center js-demo-fill"
-                                    data-email="pembeli@griyajaya.co.id" data-pass="pembeli123">
-                                <span class="small"><strong>Pembeli / Klien</strong> &middot; pembeli@griyajaya.co.id</span>
-                                <span class="badge bg-success">pembeli123</span>
-                            </button>
-                        </div>
+                    <div class="pt-3 border-top text-center small text-muted">
+                        Butuh bantuan akses atau konsultasi properti? Hubungi
+                        <a href="<?= Helpers::e($appConfig['company']['whatsapp_url']) ?>" target="_blank" rel="noopener" class="fw-semibold text-decoration-none" style="color:var(--gj-forest);"><?= Helpers::e($appConfig['company']['contact_person']) ?></a>
+                        di <?= Helpers::e($appConfig['company']['whatsapp']) ?>.
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </section>
-
-<script>
-document.querySelectorAll('.js-demo-fill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-        document.getElementById('loginEmail').value = btn.dataset.email;
-        document.getElementById('loginPassword').value = btn.dataset.pass;
-    });
-});
-</script>

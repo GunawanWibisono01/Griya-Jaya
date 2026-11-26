@@ -355,16 +355,20 @@ $bookingFee = ((float) $property['price'] >= 10_000_000_000) ? 50_000_000 : 25_0
                     <!-- Assigned Property Advisor -->
                     <div class="gj-card p-4">
                         <div class="eyebrow mb-2">Private Advisor Unit Ini</div>
-                        <div class="d-flex align-items-center gap-3">
+                        <div class="d-flex align-items-center gap-3 mb-3">
                             <div class="avatar-circle" style="width: 52px; height: 52px; font-size: 1rem;">
                                 <?= Helpers::e($property['agent_initials'] ?: 'GJ') ?>
                             </div>
                             <div>
-                                <div class="fw-semibold"><?= Helpers::e($property['agent_name'] ?: 'Tim Advisory Griya Jaya') ?></div>
+                                <div class="fw-semibold"><?= Helpers::e($property['agent_name'] ?: $appConfig['company']['contact_person']) ?></div>
                                 <div class="small text-muted"><?= Helpers::e($property['agent_title'] ?: 'Senior Property Consultant') ?></div>
-                                <div class="small text-dark mt-1"><i class="bi bi-whatsapp text-success me-1"></i><?= Helpers::e($property['agent_phone'] ?: $appConfig['company']['whatsapp']) ?></div>
+                                <div class="small text-dark mt-1"><i class="bi bi-whatsapp text-success me-1"></i><?= Helpers::e($appConfig['company']['whatsapp']) ?></div>
                             </div>
                         </div>
+                        <a href="<?= Helpers::e($appConfig['company']['whatsapp_url']) ?>?text=<?= urlencode('Halo Pak Gunawan, saya tertarik dengan properti ' . $property['title'] . ' (' . $property['code'] . ').') ?>"
+                           target="_blank" rel="noopener" class="btn btn-gj-outline btn-sm w-100 py-2">
+                            <i class="bi bi-whatsapp text-success me-1"></i> Tanya via WhatsApp
+                        </a>
                     </div>
                 </div>
             </div>

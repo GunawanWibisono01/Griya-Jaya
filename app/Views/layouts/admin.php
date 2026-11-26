@@ -19,6 +19,7 @@ $navItems = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= Helpers::e($pageTitle ?? 'Panel Manajemen — Griya Jaya Realty') ?></title>
     <meta name="csrf-token" content="<?= Helpers::e(Auth::csrfToken()) ?>">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo-griya-jaya.svg">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,16 +36,16 @@ $navItems = [
     <aside class="admin-sidebar no-print">
         <div class="admin-sidebar-brand">
             <a href="/admin" class="gj-brand-mark text-white">
-                <span class="gj-brand-monogram">GJ</span>
+                <img src="/assets/images/logo-griya-jaya.svg" alt="Logo Griya Jaya" class="gj-brand-logo" width="38" height="38">
                 <span class="gj-brand-text">
                     <span class="gj-brand-name text-white">Griya Jaya</span>
-                    <span class="gj-brand-sub text-white-50">Brokerage CRM</span>
+                    <span class="gj-brand-sub text-white-50">Executive Portal</span>
                 </span>
             </a>
         </div>
 
         <div class="flex-grow-1 overflow-auto py-2">
-            <div class="admin-nav-section">Sistem Penjualan</div>
+            <div class="admin-nav-section">Manajemen Penjualan</div>
             <?php foreach ($navItems as $key => $item): ?>
                 <a href="<?= $item['href'] ?>" class="admin-nav-link <?= $active === $key ? 'active' : '' ?>">
                     <i class="bi <?= $item['icon'] ?>"></i>
@@ -83,7 +84,7 @@ $navItems = [
     <!-- Mobile Offcanvas Sidebar -->
     <div class="offcanvas offcanvas-start text-bg-dark no-print" tabindex="-1" id="adminMobileNav" style="background-color:#0E2920 !important; width: 270px;">
         <div class="offcanvas-header border-bottom border-secondary">
-            <span class="font-serif fs-5 text-white">Griya Jaya CRM</span>
+            <span class="font-serif fs-5 text-white">Griya Jaya Realty</span>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body p-0">
@@ -106,7 +107,7 @@ $navItems = [
                 </button>
                 <div>
                     <div class="fw-semibold text-dark"><?= Helpers::e(explode(' — ', $pageTitle ?? 'Dashboard')[0]) ?></div>
-                    <div class="text-muted" style="font-size:0.76rem;"><?= Helpers::indoDate(date('Y-m-d')) ?> &middot; Sistem Informasi Penjualan Rumah</div>
+                    <div class="text-muted" style="font-size:0.76rem;"><?= Helpers::indoDate(date('Y-m-d')) ?> &middot; Griya Jaya Realty Management</div>
                 </div>
             </div>
             <div class="d-flex align-items-center gap-2">

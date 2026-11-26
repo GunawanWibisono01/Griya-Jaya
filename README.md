@@ -101,7 +101,7 @@ erDiagram
 
 | Peran | Email | Kata Sandi | Akses |
 | :--- | :--- | :--- | :--- |
-| **Administrator** | `admin@griyajaya.co.id` | `admin123` | Panel Manajemen Penuh (`/admin`) |
+| **Administrator (Gunawan Wibisono)** | `pakgunz01@gmail.com` | `admin123` | Panel Manajemen Penuh (`/admin`) |
 | **Agen Properti** | `clarissa@griyajaya.co.id` | `agen123` | Panel Manajemen & Properti (`/admin`) |
 | **Pembeli / Klien** | `pembeli@griyajaya.co.id` | `pembeli123` | Portal Klien, Pesanan & Favorit (`/akun`) |
 

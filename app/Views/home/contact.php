@@ -17,30 +17,28 @@ use App\Core\Helpers;
         <div class="row g-5">
             <div class="col-lg-5">
                 <div class="gj-card p-4 p-md-5 h-100">
-                    <span class="eyebrow mb-2">Kantor Pusat Jakarta</span>
-                    <h2 class="h4 font-serif mb-3"><?= Helpers::e($appConfig['company']['legal_name']) ?></h2>
+                    <span class="eyebrow mb-2">Kontak Utama</span>
+                    <h2 class="h4 font-serif mb-1"><?= Helpers::e($appConfig['company']['contact_person']) ?></h2>
+                    <div class="small text-muted mb-3">Managing Director &amp; Principal Advisor &middot; <?= Helpers::e($appConfig['company']['legal_name']) ?></div>
                     <p class="text-muted small mb-4"><?= Helpers::e($appConfig['company']['address']) ?></p>
 
                     <div class="border-top pt-4 d-flex flex-column gap-3 small">
                         <div class="d-flex gap-3">
-                            <i class="bi bi-telephone text-success fs-5"></i>
-                            <div>
-                                <div class="text-muted">Telepon Kantor</div>
-                                <div class="fw-semibold"><?= Helpers::e($appConfig['company']['phone']) ?></div>
-                            </div>
-                        </div>
-                        <div class="d-flex gap-3">
                             <i class="bi bi-whatsapp text-success fs-5"></i>
                             <div>
-                                <div class="text-muted">WhatsApp Private Desk</div>
-                                <div class="fw-semibold"><?= Helpers::e($appConfig['company']['whatsapp']) ?></div>
+                                <div class="text-muted">WhatsApp &amp; Telepon Langsung</div>
+                                <a href="<?= Helpers::e($appConfig['company']['whatsapp_url']) ?>" target="_blank" rel="noopener" class="fw-semibold text-dark text-decoration-none">
+                                    <?= Helpers::e($appConfig['company']['whatsapp']) ?>
+                                </a>
                             </div>
                         </div>
                         <div class="d-flex gap-3">
                             <i class="bi bi-envelope text-success fs-5"></i>
                             <div>
                                 <div class="text-muted">Email Resmi</div>
-                                <div class="fw-semibold"><?= Helpers::e($appConfig['company']['email']) ?></div>
+                                <a href="mailto:<?= Helpers::e($appConfig['company']['email']) ?>" class="fw-semibold text-dark text-decoration-none">
+                                    <?= Helpers::e($appConfig['company']['email']) ?>
+                                </a>
                             </div>
                         </div>
                         <div class="d-flex gap-3">
@@ -50,6 +48,12 @@ use App\Core\Helpers;
                                 <div class="fw-semibold">Senin – Minggu, 09:00 – 18:00 WIB</div>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top">
+                        <a href="<?= Helpers::e($appConfig['company']['whatsapp_url']) ?>?text=Halo%20Pak%20Gunawan%2C%20saya%20ingin%20berkonsultasi%20mengenai%20properti%20Griya%20Jaya." target="_blank" rel="noopener" class="btn btn-gj-primary w-100 py-2">
+                            <i class="bi bi-whatsapp me-2"></i>Hubungi via WhatsApp
+                        </a>
                     </div>
                 </div>
             </div>

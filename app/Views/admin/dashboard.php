@@ -55,7 +55,7 @@ $catCounts = array_map('intval', array_column($categories, 'total'));
                 <span class="gj-status status-pending"><i class="bi bi-calendar2-check"></i></span>
             </div>
             <div class="kpi-value"><?= (int) $pendingVisits ?> <span class="fs-6 fw-normal text-muted">jadwal</span></div>
-            <div class="small text-muted">Database Engine: <strong class="text-uppercase text-success"><?= Helpers::e($dbDriver) ?></strong></div>
+            <div class="small text-muted">Menunggu &amp; terkonfirmasi bulan ini</div>
         </div>
     </div>
 </div>

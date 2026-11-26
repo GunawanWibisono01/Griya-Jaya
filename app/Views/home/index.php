@@ -113,7 +113,7 @@ use App\Core\Helpers;
                 <span class="eyebrow mb-2">Standar Griya Jaya</span>
                 <h2 class="section-title mb-3">Pengalaman Membeli Rumah yang Jernih, Terstruktur &amp; Personal.</h2>
                 <p class="text-muted mb-4">
-                    Dirancang sebagai sistem informasi penjualan rumah menyeluruh yang menghubungkan calon pembeli, penasihat properti, dan verifikasi transaksi dalam satu ekosistem transparan.
+                    Menghubungkan calon pemilik hunian dengan penasihat properti berpengalaman melalui proses kurasi arsitektur, verifikasi legalitas, dan transaksi yang sepenuhnya transparan.
                 </p>
 
                 <div class="gj-pillar-item d-flex gap-3">
