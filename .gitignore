@@ -1,0 +1,13 @@
+.env
+.env.local
+vendor/
+node_modules/
+storage/*.sqlite
+storage/*.sqlite-*
+storage/logs/*.log
+public/uploads/properties/*
+!public/uploads/properties/.gitkeep
+public/uploads/payments/*
+!public/uploads/payments/.gitkeep
+.DS_Store
+Thumbs.db

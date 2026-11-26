@@ -1,0 +1,188 @@
+<?php
+use App\Core\Auth;
+use App\Core\Helpers;
+
+$isTransparent = !empty($transparentHeader);
+$navClass = $isTransparent ? 'navbar-transparent' : 'navbar-solid';
+$metaDesc = $pageDescription ?? 'Griya Jaya Realty — Sistem Informasi Penjualan Rumah & Properti Eksklusif di Indonesia.';
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= Helpers::e($pageTitle ?? 'Griya Jaya Realty') ?></title>
+    <meta name="description" content="<?= Helpers::e($metaDesc) ?>">
+    <meta name="csrf-token" content="<?= Helpers::e(Auth::csrfToken()) ?>">
+
+    <!-- Fonts: Playfair Display (Editorial Serif) + Plus Jakarta Sans (Clean Modern UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5.3.3 & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Griya Jaya Luxury Architectural Theme -->
+    <link href="/assets/css/griya-jaya.css" rel="stylesheet">
+</head>
+<body>
+
+<nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top gj-navbar <?= $navClass ?>">
+    <div class="container">
+        <a class="navbar-brand gj-brand-mark" href="/">
+            <span class="gj-brand-monogram">GJ</span>
+            <span class="gj-brand-text">
+                <span class="gj-brand-name">Griya Jaya</span>
+                <span class="gj-brand-sub">Private Realty</span>
+            </span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#gjNavContent" aria-controls="gjNavContent" aria-expanded="false" aria-label="Buka navigasi">
+            <i class="bi bi-list fs-2 <?= $isTransparent ? 'text-white' : 'text-dark' ?>"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="gjNavContent">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link <?= $currentPath === '/' ? 'active' : '' ?>" href="/">Beranda</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= str_starts_with($currentPath, '/properti') ? 'active' : '' ?>" href="/properti">Koleksi Hunian</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= str_starts_with($currentPath, '/kpr') ? 'active' : '' ?>" href="/kpr">Simulasi KPR</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link <?= str_starts_with($currentPath, '/kontak') ? 'active' : '' ?>" href="/kontak">Konsultasi Privat</a>
+                </li>
+            </ul>
+
+            <div class="d-flex align-items-center gap-2">
+                <?php if ($currentUser): ?>
+                    <?php if (in_array($currentUser['role'], ['admin', 'agent'], true)): ?>
+                        <a href="/admin" class="btn btn-gj-brass btn-sm px-3 py-2">
+                            <i class="bi bi-grid-1x2 me-1"></i> Panel Manajemen
+                        </a>
+                    <?php endif; ?>
+                    <div class="dropdown">
+                        <button class="btn btn-gj-outline btn-sm px-3 py-2 dropdown-toggle d-inline-flex align-items-center gap-2 <?= $isTransparent ? 'btn-gj-outline-light' : '' ?>" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <span class="d-inline-flex align-items-center justify-content-center rounded-circle bg-dark text-white" style="width:22px;height:22px;font-size:0.65rem;"><?= Helpers::e($currentUser['avatar_initials']) ?></span>
+                            <span><?= Helpers::e(explode(' ', $currentUser['name'])[0]) ?></span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm border mt-2">
+                            <li class="px-3 py-2 border-bottom">
+                                <div class="fw-semibold small"><?= Helpers::e($currentUser['name']) ?></div>
+                                <div class="text-muted" style="font-size:0.75rem;"><?= Helpers::e($currentUser['email']) ?></div>
+                            </li>
+                            <li><a class="dropdown-item py-2 small" href="/akun"><i class="bi bi-person me-2"></i>Portal Klien & Pesanan</a></li>
+                            <?php if (in_array($currentUser['role'], ['admin', 'agent'], true)): ?>
+                                <li><a class="dropdown-item py-2 small" href="/admin"><i class="bi bi-speedometer2 me-2"></i>Dashboard Admin</a></li>
+                            <?php endif; ?>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <form action="/logout" method="POST" class="m-0">
+                                    <?= Auth::csrfField() ?>
+                                    <button type="submit" class="dropdown-item py-2 small text-danger"><i class="bi bi-box-arrow-right me-2"></i>Keluar</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                <?php else: ?>
+                    <a href="/login" class="btn btn-sm px-3 py-2 <?= $isTransparent ? 'btn-gj-outline-light' : 'btn-gj-outline' ?>">Masuk</a>
+                    <a href="/properti" class="btn btn-gj-primary btn-sm px-3 py-2">Cari Hunian</a>
+                <?php endif; ?>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<?php if (!empty($flashes)): ?>
+    <div class="position-fixed top-0 end-0 p-3 no-print" style="z-index: 1090; margin-top: 76px; max-width: 440px;">
+        <?php foreach ($flashes as $flash): ?>
+            <?php
+            $alertClass = match ($flash['type']) {
+                'success' => 'alert-success',
+                'danger' => 'alert-danger',
+                'warning' => 'alert-warning',
+                default => 'alert-dark',
+            };
+            ?>
+            <div class="alert <?= $alertClass ?> alert-dismissible fade show shadow-md border-0 small" role="alert">
+                <?= Helpers::e($flash['message']) ?>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+            </div>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>
+
+<main>
+    <?= $content ?>
+</main>
+
+<footer class="gj-footer">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <a class="gj-brand-mark text-white mb-3" href="/">
+                    <span class="gj-brand-monogram">GJ</span>
+                    <span class="gj-brand-text">
+                        <span class="gj-brand-name text-white">Griya Jaya</span>
+                        <span class="gj-brand-sub text-white-50">Private Realty</span>
+                    </span>
+                </a>
+                <p class="small mt-3 mb-4" style="color: rgba(255,255,255,0.68); max-width: 340px;">
+                    Kurator hunian eksklusif dan platform sistem informasi penjualan rumah modern dengan transparansi legalitas SHM, konsultasi KPR, dan layanan private viewing berstandar internasional.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="/kontak" aria-label="Instagram"><i class="bi bi-instagram fs-5"></i></a>
+                    <a href="/kontak" aria-label="LinkedIn"><i class="bi bi-linkedin fs-5"></i></a>
+                    <a href="/kontak" aria-label="WhatsApp"><i class="bi bi-whatsapp fs-5"></i></a>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h6>Portofolio</h6>
+                <ul class="list-unstyled d-flex flex-column gap-2">
+                    <li><a href="/properti?category=Rumah+Mewah">Rumah Mewah</a></li>
+                    <li><a href="/properti?category=Villa+Tropis">Villa Tropis</a></li>
+                    <li><a href="/properti?category=Rumah+Minimalis">Rumah Minimalis</a></li>
+                    <li><a href="/properti?category=Cluster+Modern">Cluster Modern</a></li>
+                    <li><a href="/properti?category=Townhouse">Townhouse</a></li>
+                </ul>
+            </div>
+
+            <div class="col-6 col-lg-2">
+                <h6>Layanan</h6>
+                <ul class="list-unstyled d-flex flex-column gap-2">
+                    <li><a href="/properti">Katalog Hunian</a></li>
+                    <li><a href="/kpr">Simulasi KPR</a></li>
+                    <li><a href="/kontak">Private Viewing</a></li>
+                    <li><a href="/akun">Portal Klien</a></li>
+                    <li><a href="/admin">Portal Manajemen</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4">
+                <h6>Kantor Pusat</h6>
+                <p class="small mb-2" style="color: rgba(255,255,255,0.72);">
+                    <?= Helpers::e($appConfig['company']['address']) ?>
+                </p>
+                <p class="small mb-1"><i class="bi bi-telephone me-2 text-warning"></i><?= Helpers::e($appConfig['company']['phone']) ?></p>
+                <p class="small mb-1"><i class="bi bi-whatsapp me-2 text-warning"></i><?= Helpers::e($appConfig['company']['whatsapp']) ?></p>
+                <p class="small mb-0"><i class="bi bi-envelope me-2 text-warning"></i><?= Helpers::e($appConfig['company']['email']) ?></p>
+            </div>
+        </div>
+
+        <div class="gj-footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <div>&copy; <?= date('Y') ?> <?= Helpers::e($appConfig['company']['legal_name']) ?>. Hak cipta dilindungi.</div>
+            <div class="text-white-50">Sistem Informasi Penjualan Rumah &middot; PHP 8 &amp; Bootstrap 5</div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/js/griya-jaya.js"></script>
+</body>
+</html>
