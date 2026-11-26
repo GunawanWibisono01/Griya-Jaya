@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Griya Jaya Realty — Koleksi Hunian Eksklusif &amp; Properti Pilihan</title>
+  <meta name="description" content="Koleksi rumah mewah, villa tropis, dan hunian keluarga modern pilihan di Jakarta, BSD City, Bandung, dan Bali bersama Griya Jaya Realty." />
+  <link rel="icon" type="image/svg+xml" href="./assets/images/logo-griya-jaya.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <style>
+    :root {
+      --gj-bg: #F8F7F4;
+      --gj-surface: #FFFFFF;
+      --gj-surface-alt: #F1EFEA;
+      --gj-ink: #121820;
+      --gj-ink-soft: #2D3540;
+      --gj-muted: #626B76;
+      --gj-forest: #133A2E;
+      --gj-forest-hover: #0C261E;
+      --gj-brass: #A9844F;
+      --gj-brass-soft: #F7F1E6;
+      --gj-border: rgba(18, 24, 32, 0.09);
+      --gj-border-strong: rgba(18, 24, 32, 0.16);
+      --gj-shadow-sm: 0 2px 12px rgba(18, 24, 32, 0.04);
+      --gj-shadow-md: 0 12px 32px rgba(18, 24, 32, 0.08);
+      --gj-shadow-lg: 0 24px 60px rgba(18, 24, 32, 0.14);
+      --gj-radius: 6px;
+      --gj-radius-lg: 10px;
+      --gj-serif: 'Playfair Display', Georgia, serif;
+      --gj-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --gj-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html, body { overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      background: var(--gj-bg);
+      color: var(--gj-ink);
+      font-family: var(--gj-sans);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif, h1, h2 { font-family: var(--gj-serif); letter-spacing: -0.02em; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .eyebrow {
+      display: inline-block; font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--gj-brass);
+    }
+    .section-title { font-size: clamp(1.65rem, 3.2vw, 2.65rem); font-weight: 500; line-height: 1.18; }
+
+    /* Buttons */
+    .btn-gj-primary {
+      background: var(--gj-forest); border: 1px solid var(--gj-forest); color: #fff;
+      font-weight: 500; font-size: 0.85rem; letter-spacing: 0.03em; border-radius: var(--gj-radius);
+      transition: all 0.25s var(--gj-ease);
+    }
+    .btn-gj-primary:hover { background: var(--gj-forest-hover); border-color: var(--gj-forest-hover); color: #fff; transform: translateY(-1px); }
+    .btn-gj-brass {
+      background: var(--gj-brass); border: 1px solid var(--gj-brass); color: #fff;
+      font-weight: 500; font-size: 0.85rem; letter-spacing: 0.03em; border-radius: var(--gj-radius);
+      transition: all 0.25s var(--gj-ease);
+    }
+    .btn-gj-brass:hover { background: #937141; border-color: #937141; color: #fff; transform: translateY(-1px); }
+    .btn-gj-outline {
+      background: transparent; border: 1px solid var(--gj-border-strong); color: var(--gj-ink);
+      font-weight: 500; font-size: 0.85rem; border-radius: var(--gj-radius); transition: all 0.2s ease;
+    }
+    .btn-gj-outline:hover { border-color: var(--gj-forest); color: var(--gj-forest); background: rgba(19,58,46,0.04); }
+    .btn-gj-outline-light {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.42); color: #fff;
+      font-weight: 500; font-size: 0.85rem; border-radius: var(--gj-radius); backdrop-filter: blur(8px);
+      transition: all 0.25s ease;
+    }
+    .btn-gj-outline-light:hover { background: #fff; color: var(--gj-ink); }
+
+    /* Navbar */
+    .gj-navbar {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--gj-border);
+      padding: 0.72rem 0;
+      z-index: 1030;
+    }
+    .gj-brand-mark { display: inline-flex; align-items: center; gap: 0.68rem; text-decoration: none; cursor: pointer; }
+    .gj-brand-logo { display: block; border-radius: 6px; box-shadow: 0 2px 10px rgba(18,24,32,0.14); transition: transform 0.25s var(--gj-ease); }
+    .gj-brand-mark:hover .gj-brand-logo { transform: scale(1.04); }
+    .gj-brand-name { font-family: var(--gj-serif); font-size: 1.18rem; font-weight: 600; color: var(--gj-ink); line-height: 1.05; }
+    .gj-brand-sub { font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gj-muted); display: block; margin-top: 2px; }
+    .gj-nav-btn {
+      background: transparent; border: 0; color: var(--gj-ink-soft); font-size: 0.86rem; font-weight: 500;
+      padding: 0.45rem 0.9rem; position: relative; transition: color 0.2s ease; cursor: pointer;
+    }
+    .gj-nav-btn:hover, .gj-nav-btn.active { color: var(--gj-forest); }
+    .gj-nav-btn.active::after {
+      content: ''; position: absolute; left: 0.9rem; right: 0.9rem; bottom: 0;
+      height: 2px; background: var(--gj-brass);
+    }
+
+    /* Mobile Scrollable Tab Strip */
+    .gj-mobile-strip {
+      border-top: 1px solid var(--gj-border); background: #fff;
+      overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch;
+    }
+    .gj-mobile-strip::-webkit-scrollbar { display: none; }
+    .gj-mobile-pill {
+      border: 0; background: transparent; color: var(--gj-muted); font-size: 0.78rem; font-weight: 600;
+      padding: 0.45rem 0.8rem; border-radius: 5px; transition: all 0.2s ease;
+    }
+    .gj-mobile-pill.active { background: var(--gj-forest); color: #fff; }
+
+    /* Hero */
+    .gj-hero {
+      position: relative; min-height: 82vh; display: flex; align-items: flex-end;
+      padding-top: 90px; padding-bottom: 100px; background: #0E161B; overflow: hidden;
+    }
+    .gj-hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+    .gj-hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(10,16,20,0.48) 0%, rgba(10,16,20,0.22) 42%, rgba(10,16,20,0.86) 100%),
+                  linear-gradient(90deg, rgba(10,16,20,0.65) 0%, rgba(10,16,20,0.12) 60%, transparent 100%);
+    }
+    .gj-hero-content { position: relative; z-index: 2; max-width: 740px; }
+    .gj-hero-kicker {
+      font-size: 0.74rem; letter-spacing: 0.22em; text-transform: uppercase; color: #E3C79A;
+      font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.7rem;
+    }
+    .gj-hero-kicker::before { content: ''; width: 32px; height: 1px; background: #E3C79A; }
+    .gj-hero-title {
+      font-family: var(--gj-serif); font-size: clamp(2.05rem, 5vw, 4.1rem); font-weight: 500;
+      line-height: 1.09; color: #fff; margin-bottom: 1rem;
+    }
+    .gj-hero-lead { color: rgba(255,255,255,0.85); font-size: 1rem; max-width: 560px; margin-bottom: 1.75rem; }
+
+    /* Floating Search Dock */
+    .gj-search-dock { position: relative; z-index: 10; margin-top: -50px; }
+    .gj-search-card {
+      background: #fff; border: 1px solid var(--gj-border); border-radius: var(--gj-radius-lg);
+      box-shadow: var(--gj-shadow-lg); padding: 1.15rem 1.4rem;
+    }
+    .gj-search-field label {
+      font-size: 0.65rem; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase;
+      color: var(--gj-muted); margin-bottom: 0.25rem; display: block;
+    }
+    .gj-search-field .form-control, .gj-search-field .form-select {
+      border: 0; padding: 0.25rem 1.85rem 0.25rem 0; font-size: 0.9rem; font-weight: 500;
+      color: var(--gj-ink); background-color: transparent; box-shadow: none !important;
+    }
+    .gj-search-divider { border-left: 1px solid var(--gj-border); }
+
+    /* Cards */
+    .gj-card {
+      background: #fff; border: 1px solid var(--gj-border); border-radius: var(--gj-radius-lg);
+      box-shadow: var(--gj-shadow-sm);
+    }
+    .property-card {
+      background: #fff; border: 1px solid var(--gj-border); border-radius: var(--gj-radius);
+      overflow: hidden; height: 100%; display: flex; flex-direction: column; cursor: pointer;
+      transition: transform 0.35s var(--gj-ease), box-shadow 0.35s var(--gj-ease), border-color 0.3s ease;
+    }
+    .property-card:hover { transform: translateY(-5px); box-shadow: var(--gj-shadow-md); border-color: rgba(19,58,46,0.22); }
+    .property-card-media { position: relative; aspect-ratio: 4/3; overflow: hidden; background: #E9E6DF; }
+    .property-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s var(--gj-ease); }
+    .property-card:hover .property-card-media img { transform: scale(1.06); }
+    .property-card-badges { position: absolute; top: 0.8rem; left: 0.8rem; display: flex; gap: 0.35rem; z-index: 2; }
+    .property-fav-btn {
+      position: absolute; top: 0.75rem; right: 0.75rem; width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.45); background: rgba(18,24,32,0.4); backdrop-filter: blur(6px);
+      color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; z-index: 2;
+      transition: all 0.2s ease;
+    }
+    .property-fav-btn:hover, .property-fav-btn.is-saved { background: #fff; color: #B43232; border-color: #fff; }
+    .property-card-body { padding: 1.25rem 1.3rem 1.15rem; display: flex; flex-direction: column; flex: 1; }
+    .property-card-cat { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gj-brass); margin-bottom: 0.3rem; }
+    .property-card-title { font-family: var(--gj-serif); font-size: 1.22rem; font-weight: 500; line-height: 1.28; margin-bottom: 0.3rem; color: var(--gj-ink); }
+    .property-card-loc { font-size: 0.82rem; color: var(--gj-muted); margin-bottom: 0.85rem; }
+    .property-card-price { font-size: 1.18rem; font-weight: 700; color: var(--gj-forest); font-variant-numeric: tabular-nums; margin-top: auto; margin-bottom: 0.85rem; }
+    .property-card-specs {
+      border-top: 1px solid var(--gj-border); padding-top: 0.8rem; display: flex; justify-content: space-between;
+      font-size: 0.78rem; color: var(--gj-ink-soft);
+    }
+    .property-card-specs i { color: var(--gj-brass); }
+
+    /* Status Tags */
+    .gj-status {
+      display: inline-flex; align-items: center; font-size: 0.68rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; padding: 0.28rem 0.62rem; border-radius: 3px;
+    }
+    .st-available { background: #E9F5F0; color: #13543F; border: 1px solid rgba(19,84,63,0.16); }
+    .st-booked { background: #FBF4E5; color: #8A5E18; border: 1px solid rgba(138,94,24,0.18); }
+    .st-sold { background: #FBEAEA; color: #842A2A; border: 1px solid rgba(132,42,42,0.16); }
+    .st-pending { background: #F3F0EA; color: #61584A; border: 1px solid rgba(97,88,74,0.18); }
+    .st-info { background: #EBF2F8; color: #1F4E79; border: 1px solid rgba(31,78,121,0.18); }
+    .gj-tag-dark {
+      background: rgba(18,24,32,0.78); color: #fff; font-size: 0.66rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; padding: 0.28rem 0.62rem; border-radius: 3px;
+    }
+
+    /* Trust & Page Header */
+    .gj-trust-band { background: var(--gj-forest); color: #fff; }
+    .gj-trust-num { font-family: var(--gj-serif); font-size: clamp(1.65rem, 3vw, 2.65rem); color: #E6C99B; line-height: 1.1; }
+    .gj-page-header { padding: 36px 0 28px; background: var(--gj-surface-alt); border-bottom: 1px solid var(--gj-border); }
+    .form-control, .form-select { border-color: var(--gj-border-strong); border-radius: var(--gj-radius); font-size: 0.9rem; }
+    .form-select { padding-right: 2.25rem; text-overflow: ellipsis; }
+    .form-control:focus, .form-select:focus { border-color: var(--gj-forest); box-shadow: 0 0 0 3px rgba(19,58,46,0.12); }
+    .form-range::-webkit-slider-thumb { background: var(--gj-forest); }
+    .avatar-circle {
+      width: 48px; height: 48px; border-radius: 50%; background: var(--gj-forest); color: #E7CCA0;
+      font-weight: 600; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    /* KPI & Tables */
+    .kpi-card { background: #fff; border: 1px solid var(--gj-border); border-radius: var(--gj-radius-lg); padding: 1.2rem; height: 100%; box-shadow: var(--gj-shadow-sm); }
+    .kpi-label { font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gj-muted); }
+    .kpi-val { font-family: var(--gj-serif); font-size: 1.65rem; font-weight: 600; color: var(--gj-ink); margin: 0.25rem 0 0.15rem; line-height: 1.15; }
+    .gj-table thead th {
+      font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--gj-muted); background: var(--gj-surface-alt); padding: 0.78rem 0.9rem; white-space: nowrap;
+    }
+    .gj-table tbody td { padding: 0.85rem 0.9rem; vertical-align: middle; font-size: 0.86rem; }
+
+    /* Footer */
+    .gj-footer { background: #0F171C; color: rgba(255,255,255,0.75); padding: 3.5rem 0 2rem; }
+    .gj-footer h6 { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #E3C79A; margin-bottom: 1rem; }
+    .gj-footer a, .gj-footer button.f-link { color: rgba(255,255,255,0.72); text-decoration: none; font-size: 0.86rem; background: none; border: 0; padding: 0; text-align: left; }
+    .gj-footer a:hover, .gj-footer button.f-link:hover { color: #fff; }
+
+    /* Sticky Mobile CTA inside Detail Modal */
+    .gj-toast {
+      position: fixed; bottom: 18px; right: 18px; z-index: 2000; max-width: 360px;
+      background: var(--gj-forest); color: #fff; border: 1px solid rgba(198,164,114,0.45);
+      border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.82rem; box-shadow: var(--gj-shadow-lg);
+    }
+
+    @media (max-width: 991.98px) {
+      .gj-search-divider { border-left: 0; border-top: 1px solid var(--gj-border); padding-top: 0.55rem; }
+    }
+    @media (max-width: 575.98px) {
+      body { font-size: 0.89rem; }
+      .gj-navbar { padding: 0.55rem 0 0; }
+      .gj-brand-logo { width: 32px; height: 32px; }
+      .gj-brand-name { font-size: 1.02rem; }
+      .gj-brand-sub { font-size: 0.53rem; }
+      .gj-hero { min-height: 66vh; padding-top: 56px; padding-bottom: 62px; }
+      .gj-hero-title { font-size: 1.98rem; }
+      .gj-hero-lead { font-size: 0.86rem; margin-bottom: 1.2rem; }
+      .gj-search-dock { margin-top: -34px; }
+      .gj-search-card { padding: 0.9rem 0.95rem; }
+      .property-card-media { aspect-ratio: 16/10; }
+      .property-card-body { padding: 0.95rem 1rem; }
+      .property-card-title { font-size: 1.1rem; }
+      .property-card-price { font-size: 1.06rem; }
+      .property-card-specs { font-size: 0.73rem; }
+      .kpi-card { padding: 0.9rem; }
+      .kpi-label { font-size: 0.62rem; }
+      .kpi-val { font-size: 1.22rem; }
+      .gj-page-header { padding: 24px 0 18px; }
+      .gj-footer { padding: 2.5rem 0 1.5rem; }
+    }
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body>
+
+<!-- Sticky Header -->
+<header class="sticky-top gj-navbar no-print">
+  <div class="container d-flex align-items-center justify-content-between gap-2 pb-2 pb-md-0">
+    <a class="gj-brand-mark" onclick="switchTab('home')">
+      <img src="./assets/images/logo-griya-jaya.svg" alt="Logo Griya Jaya" class="gj-brand-logo" width="38" height="38" />
+      <div>
+        <span class="gj-brand-name">Griya Jaya</span>
+        <span class="gj-brand-sub">Private Realty</span>
+      </div>
+    </a>
+
+    <nav class="d-none d-md-flex align-items-center gap-1">
+      <button class="gj-nav-btn" data-nav="home" onclick="switchTab('home')">Beranda</button>
+      <button class="gj-nav-btn" data-nav="catalog" onclick="switchTab('catalog')">Koleksi Hunian</button>
+      <button class="gj-nav-btn" data-nav="kpr" onclick="switchTab('kpr')">Simulasi KPR</button>
+      <button class="gj-nav-btn" data-nav="contact" onclick="switchTab('contact')">Konsultasi Privat</button>
+    </nav>
+
+    <div class="d-flex align-items-center gap-2">
+      <button class="btn btn-gj-brass btn-sm px-3 py-2 text-nowrap" data-nav="admin" onclick="switchTab('admin')">
+        <i class="bi bi-grid-1x2 me-1"></i>Panel Manajemen
+      </button>
+    </div>
+  </div>
+
+  <!-- Compact Mobile Navigation Strip -->
+  <div class="d-md-none gj-mobile-strip px-2 py-1 d-flex gap-1">
+    <button class="gj-mobile-pill" data-nav="home" onclick="switchTab('home')">Beranda</button>
+    <button class="gj-mobile-pill" data-nav="catalog" onclick="switchTab('catalog')">Koleksi</button>
+    <button class="gj-mobile-pill" data-nav="kpr" onclick="switchTab('kpr')">Simulasi KPR</button>
+    <button class="gj-mobile-pill" data-nav="contact" onclick="switchTab('contact')">Kontak</button>
+    <button class="gj-mobile-pill" data-nav="admin" onclick="switchTab('admin')">Admin</button>
+  </div>
+</header>
+
+<div id="gjToast" class="gj-toast d-none no-print"></div>
+
+<main id="appRoot"></main>
+
+<!-- Footer -->
+<footer class="gj-footer mt-5 no-print">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        <a class="gj-brand-mark text-white mb-2" onclick="switchTab('home')">
+          <img src="./assets/images/logo-griya-jaya.svg" alt="Logo Griya Jaya" class="gj-brand-logo" width="36" height="36" />
+          <div>
+            <span class="gj-brand-name text-white">Griya Jaya</span>
+            <span class="gj-brand-sub text-white-50">Private Realty</span>
+          </div>
+        </a>
+        <p class="small mt-2 mb-3" style="color:rgba(255,255,255,0.68); max-width:340px;">
+          Kurator hunian eksklusif Indonesia dengan transparansi legalitas SHM, konsultasi KPR terpercaya, serta layanan private viewing berstandar internasional.
+        </p>
+        <div class="d-flex gap-3">
+          <a href="https://wa.me/6281477120376" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp fs-5"></i></a>
+          <a href="mailto:pakgunz01@gmail.com" aria-label="Email"><i class="bi bi-envelope fs-5"></i></a>
+          <a href="tel:081477120376" aria-label="Telepon"><i class="bi bi-telephone fs-5"></i></a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h6>Portofolio</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+          <li><button class="f-link" onclick="quickCategory('Rumah Mewah')">Rumah Mewah</button></li>
+          <li><button class="f-link" onclick="quickCategory('Villa Tropis')">Villa Tropis</button></li>
+          <li><button class="f-link" onclick="quickCategory('Rumah Minimalis')">Rumah Minimalis</button></li>
+          <li><button class="f-link" onclick="quickCategory('Cluster Modern')">Cluster Modern</button></li>
+          <li><button class="f-link" onclick="quickCategory('Townhouse')">Townhouse</button></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h6>Layanan</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+          <li><button class="f-link" onclick="switchTab('catalog')">Katalog Hunian</button></li>
+          <li><button class="f-link" onclick="switchTab('kpr')">Simulasi KPR</button></li>
+          <li><button class="f-link" onclick="switchTab('contact')">Private Viewing</button></li>
+          <li><button class="f-link" onclick="switchTab('admin')">Portal Manajemen</button></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-4">
+        <h6>Kontak Resmi</h6>
+        <p class="small mb-2 text-white fw-semibold">
+          Gunawan Wibisono
+          <span class="d-block fw-normal" style="color:rgba(255,255,255,0.6);">Principal Advisor &middot; PT Griya Jaya Properti Nusantara</span>
+        </p>
+        <p class="small mb-2" style="color:rgba(255,255,255,0.68);">
+          Pacific Century Place, Lantai 28, Jl. Jend. Sudirman Kav. 52–53, SCBD, Jakarta Selatan 12190
+        </p>
+        <p class="small mb-1"><a href="https://wa.me/6281477120376" target="_blank" rel="noopener"><i class="bi bi-whatsapp me-2 text-warning"></i>0814-7712-0376</a></p>
+        <p class="small mb-0"><a href="mailto:pakgunz01@gmail.com"><i class="bi bi-envelope me-2 text-warning"></i>pakgunz01@gmail.com</a></p>
+      </div>
+    </div>
+
+    <div class="border-top border-secondary border-opacity-25 mt-4 pt-3 d-flex flex-column flex-md-row justify-content-between align-items-center text-center text-md-start gap-2 small">
+      <div>&copy; 2026 PT Griya Jaya Properti Nusantara. Seluruh hak cipta dilindungi.</div>
+      <div class="text-white-50">Private Residences &amp; Luxury Real Estate Advisory</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Reusable Modal (Detail / SPR / Add Property) -->
+<div class="modal fade" id="gjModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow-lg" id="gjModalContent"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const STORAGE_KEY = 'griya_jaya_state_v1';
+
+const DEFAULT_DATA = {
+  favorites: [1, 3],
+  properties: [
+    {
+      id: 1, code: 'GJ-2026-001', title: 'The Menteng Travertine Pavilion', category: 'Rumah Mewah', status: 'available', featured: true,
+      price: 38500000000, city: 'Jakarta Pusat', district: 'Menteng', address: 'Jl. Teuku Umar Kav. 18, Menteng, Jakarta Pusat',
+      lt: 680, lb: 920, kt: 5, km: 6, carport: 4, floors: 2, cert: 'SHM', watt: 23000, facing: 'Utara',
+      img: './assets/images/properties/menteng-pavilion.jpg',
+      gallery: ['./assets/images/properties/menteng-pavilion.jpg', './assets/images/properties/interior-living.jpg', './assets/images/properties/interior-kitchen.jpg', './assets/images/properties/interior-bedroom.jpg'],
+      desc: 'Kediaman neo-klasik kontemporer berlapis batu travertine impor dengan jendela perunggu setinggi 4 meter di koridor paling prestisius Menteng. Dilengkapi ruang tamu double-height, dapur marmer Calacatta, lift privat, dan taman courtyard asri.',
+      features: ['Private Lift', 'Kolam Renang Pribadi', 'Smart Home System', 'Marmer Italia', 'Taman Courtyard', 'Keamanan 24 Jam']
+    },
+    {
+      id: 2, code: 'GJ-2026-002', title: 'Pondok Indah Cantilever Estate', category: 'Rumah Mewah', status: 'available', featured: true,
+      price: 29800000000, city: 'Jakarta Selatan', district: 'Pondok Indah', address: 'Jl. Metro Pondok Indah Blok PB No. 12, Jakarta Selatan',
+      lt: 540, lb: 760, kt: 5, km: 5, carport: 4, floors: 2, cert: 'SHM', watt: 16500, facing: 'Timur',
+      img: './assets/images/properties/pondok-indah-villa.jpg',
+      gallery: ['./assets/images/properties/pondok-indah-villa.jpg', './assets/images/properties/interior-living.jpg', './assets/images/properties/interior-kitchen.jpg', './assets/images/properties/interior-bedroom.jpg'],
+      desc: 'Mahakarya arsitektur modern dengan struktur kantilever beton ekspos & aksen kayu solid hangat di jantung Pondok Indah. Konsep ruang terbuka terhubung langsung ke lap pool sepanjang 18 meter.',
+      features: ['Infinity Lap Pool 18m', 'Cantilever Architecture', 'Home Theater', 'Dry & Wet Kitchen', 'Garasi 4 Mobil', 'Akses Golf Course']
+    },
+    {
+      id: 3, code: 'GJ-2026-003', title: 'Canggu Sanctuary Tropical Villa', category: 'Villa Tropis', status: 'available', featured: true,
+      price: 14200000000, city: 'Bali', district: 'Canggu — Pererenan', address: 'Jl. Pantai Pererenan No. 88, Canggu, Badung, Bali',
+      lt: 620, lb: 440, kt: 4, km: 4, carport: 2, floors: 2, cert: 'SHM', watt: 13200, facing: 'Selatan',
+      img: './assets/images/properties/canggu-sanctuary.jpg',
+      gallery: ['./assets/images/properties/canggu-sanctuary.jpg', './assets/images/properties/interior-bedroom.jpg', './assets/images/properties/interior-living.jpg', './assets/images/properties/interior-kitchen.jpg'],
+      desc: 'Villa resor tropis modern memadukan kehangatan kayu jati pilihan, batu kapur Bali, sunken lounge tepi kolam renang 16 meter, dan panorama sawah abadi Pererenan berstatus SHM Freehold.',
+      features: ['Sunken Pool Lounge', 'Kolam Renang 16m', 'Kayu Jati Perhutani', 'Open-Air Pavilion', 'Fully Furnished', 'SHM Freehold']
+    },
+    {
+      id: 4, code: 'GJ-2026-004', title: 'Dago Pakar Basalt Hillside', category: 'Villa Tropis', status: 'available', featured: true,
+      price: 9800000000, city: 'Bandung', district: 'Dago Pakar', address: 'Jl. Resort Dago Pakar Raya No. 27, Bandung Utara',
+      lt: 480, lb: 410, kt: 4, km: 4, carport: 3, floors: 2, cert: 'SHM', watt: 7700, facing: 'Barat Daya',
+      img: './assets/images/properties/dago-hillside.jpg',
+      gallery: ['./assets/images/properties/dago-hillside.jpg', './assets/images/properties/interior-living.jpg', './assets/images/properties/interior-bedroom.jpg'],
+      desc: 'Hunian lereng bukit dengan dinding batu basal hitam alami, kaca panorama lantai-ke-langit, dek observasi kantilever, dan perapian modern menghadap lembah pinus sejuk Bandung Utara.',
+      features: ['Panoramic Valley View', 'Cantilever Sky Deck', 'Modern Fireplace', 'Batu Basal Alami', 'Cluster One Gate System']
+    },
+    {
+      id: 5, code: 'GJ-2026-005', title: 'BSD The Zora Japandi Residence', category: 'Rumah Minimalis', status: 'available', featured: true,
+      price: 4850000000, city: 'Tangerang Selatan', district: 'BSD City', address: 'Cluster Kiyomi, The Zora BSD City Kav. B-09, Tangerang Selatan',
+      lt: 180, lb: 245, kt: 4, km: 3, carport: 2, floors: 2, cert: 'SHM', watt: 5500, facing: 'Utara',
+      img: './assets/images/properties/bsd-japandi.jpg',
+      gallery: ['./assets/images/properties/bsd-japandi.jpg', './assets/images/properties/interior-kitchen.jpg', './assets/images/properties/interior-living.jpg'],
+      desc: 'Rumah keluarga berkonsep Japanese-Scandinavian (Japandi) dengan kisi kayu cedar hangat, tata cahaya alami melimpah, carport 2 mobil luas, hanya 5 menit dari AEON Mall & akses Tol Serbaraja.',
+      features: ['Konsep Japandi Modern', 'Smart Door Lock', 'Clubhouse & Onsen Pool', 'Underground Utilities', 'Keamanan 24 Jam + RFID']
+    },
+    {
+      id: 6, code: 'GJ-2026-006', title: 'Kemang Breeze Courtyard House', category: 'Cluster Modern', status: 'booked', featured: true,
+      price: 11500000000, city: 'Jakarta Selatan', district: 'Kemang', address: 'Jl. Kemang Timur Dalam No. 14A, Jakarta Selatan',
+      lt: 320, lb: 380, kt: 4, km: 4, carport: 2, floors: 2, cert: 'SHM', watt: 11000, facing: 'Timur',
+      img: './assets/images/properties/kemang-courtyard.jpg',
+      gallery: ['./assets/images/properties/kemang-courtyard.jpg', './assets/images/properties/interior-living.jpg', './assets/images/properties/interior-kitchen.jpg'],
+      desc: 'Hunian tropis kontemporer di kawasan tenang Kemang Timur yang menonjolkan roster terakota, batu alam Bali, dan taman tengah penyejuk alami.',
+      features: ['Inner Courtyard Garden', 'Terracotta Breeze Block', 'Plunge Pool', 'Cross Ventilation', 'Akses Cepat SCBD']
+    },
+    {
+      id: 7, code: 'GJ-2026-007', title: 'PIK 2 Waterfront Atelier Townhouse', category: 'Townhouse', status: 'available', featured: false,
+      price: 8650000000, city: 'Jakarta Utara', district: 'Pantai Indah Kapuk', address: 'Promenade Waterfront Blok W-05, PIK 2, Jakarta Utara',
+      lt: 160, lb: 360, kt: 4, km: 4, carport: 2, floors: 3, cert: 'HGB', watt: 11000, facing: 'Utara',
+      img: './assets/images/properties/pik-waterfront.jpg',
+      gallery: ['./assets/images/properties/pik-waterfront.jpg', './assets/images/properties/interior-kitchen.jpg', './assets/images/properties/interior-living.jpg'],
+      desc: 'Townhouse eksklusif 3 lantai menghadap langsung ke promenade tepi air PIK 2 dengan kisi perunggu, rooftop terrace lounge, dan akses cepat menuju Bandara Soekarno-Hatta.',
+      features: ['Waterfront Promenade', 'Rooftop Terrace Lounge', '3 Lantai + Balkon', 'Bronze Sun Louvers', 'Lift Ready Shaft']
+    },
+    {
+      id: 8, code: 'GJ-2026-008', title: 'Alam Sutera Sandstone Manor', category: 'Cluster Modern', status: 'sold', featured: false,
+      price: 6400000000, city: 'Tangerang', district: 'Alam Sutera', address: 'Cluster Sutera Narada No. 8, Alam Sutera',
+      lt: 250, lb: 310, kt: 4, km: 4, carport: 2, floors: 2, cert: 'SHM', watt: 7700, facing: 'Timur',
+      img: './assets/images/properties/alam-sutera-residence.jpg',
+      gallery: ['./assets/images/properties/alam-sutera-residence.jpg', './assets/images/properties/interior-living.jpg'],
+      desc: 'Hunian sudut modern berlapis batu sandstone hangat dengan floating oak staircase, row jalan 12 meter, hanya 3 menit ke Gerbang Tol Alam Sutera.',
+      features: ['Unit Hook / Sudut', 'Fasad Batu Sandstone', 'Floating Oak Staircase', 'Row Jalan 12m', '3 Menit Akses Tol']
+    }
+  ],
+  transactions: [
+    { id: 1, inv: 'INV-GJ-20260701', propId: 8, buyer: 'Hendra Wijaya', email: 'hendra@example.com', phone: '0811-2234-5566', method: 'Cash Keras', price: 6400000000, booking: 50000000, status: 'completed', date: '2026-08-08' },
+    { id: 2, inv: 'INV-GJ-20260914', propId: 5, buyer: 'Nadia Kusuma', email: 'nadia@example.com', phone: '0812-3409-8811', method: 'KPR Bank', price: 4850000000, booking: 25000000, status: 'completed', date: '2026-09-19' },
+    { id: 3, inv: 'INV-GJ-20261018', propId: 7, buyer: 'Hendra Wijaya', email: 'hendra@example.com', phone: '0811-2234-5566', method: 'Cash Bertahap', price: 8650000000, booking: 50000000, status: 'dp_verified', date: '2026-10-23' },
+    { id: 4, inv: 'INV-GJ-20261112', propId: 6, buyer: 'Budi Santoso', email: 'budi@example.com', phone: '0818-0921-3344', method: 'KPR Bank', price: 11500000000, booking: 50000000, status: 'kpr_process', date: '2026-11-14' }
+  ],
+  visits: [
+    { id: 1, propId: 1, name: 'Budi Santoso', phone: '0818-0921-3344', date: '2026-11-30', time: '10:00 WIB', status: 'confirmed' },
+    { id: 2, propId: 2, name: 'Nadia Kusuma', phone: '0812-3409-8811', date: '2026-12-02', time: '14:00 WIB', status: 'pending' }
+  ]
+};
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_DATA));
+}
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      favorites: STATE.favorites, properties: STATE.properties, transactions: STATE.transactions, visits: STATE.visits
+    }));
+  } catch (e) {}
+}
+
+const persisted = loadState();
+const STATE = {
+  tab: 'home',
+  filters: { q: '', city: '', category: '', status: '', maxPrice: '', sort: 'featured' },
+  kpr: { price: 4850000000, dp: 20, tenor: 15, rate: 6.75 },
+  ...persisted
+};
+
+let modalInst = null;
+const fmtRp = (n) => 'Rp ' + Math.round(n).toLocaleString('id-ID');
+const shortRp = (n) => n >= 1e9 ? 'Rp ' + (n / 1e9).toFixed(2).replace(/\.?0+$/, '').replace('.', ',') + ' M' : 'Rp ' + Math.round(n / 1e6) + ' Jt';
+
+function badgeHtml(st) {
+  const m = {
+    available: ['Tersedia', 'st-available'], booked: ['Dipesan', 'st-booked'], sold: ['Terjual', 'st-sold'],
+    pending: ['Menunggu Verifikasi', 'st-pending'], dp_verified: ['DP Terverifikasi', 'st-booked'],
+    kpr_process: ['Proses KPR / Akad', 'st-info'], completed: ['Lunas / Selesai', 'st-available'],
+    cancelled: ['Dibatalkan', 'st-sold'], confirmed: ['Terkonfirmasi', 'st-info']
+  };
+  const [l, c] = m[st] || [st, 'st-pending'];
+  return `<span class="gj-status ${c}">${l}</span>`;
+}
+
+function showToast(msg) {
+  const el = document.getElementById('gjToast');
+  el.textContent = msg;
+  el.classList.remove('d-none');
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.add('d-none'), 3500);
+}
+
+function calcKpr(price, dpPct, rate, tenor) {
+  const dp = price * (dpPct / 100);
+  const principal = Math.max(0, price - dp);
+  const n = tenor * 12;
+  const r = rate / 100 / 12;
+  const f = Math.pow(1 + r, n);
+  const monthly = r > 0 ? (principal * r * f) / (f - 1) : principal / n;
+  const totalLoan = monthly * n;
+  return { dp, principal, monthly, interest: Math.max(0, totalLoan - principal), total: totalLoan + dp, minIncome: monthly * 3 };
+}
+
+function renderCard(p) {
+  const saved = STATE.favorites.includes(p.id);
+  return `
+  <div class="col-md-6 col-lg-4">
+    <article class="property-card" onclick="openDetail(${p.id})">
+      <div class="property-card-media">
+        <img src="${p.img}" alt="${p.title}" loading="lazy" />
+        <div class="property-card-badges">
+          ${badgeHtml(p.status)}
+          <span class="gj-tag-dark">${p.cert}</span>
+        </div>
+        <button type="button" class="property-fav-btn ${saved ? 'is-saved' : ''}" onclick="event.stopPropagation(); toggleFav(${p.id})" aria-label="Favorit">
+          <i class="bi ${saved ? 'bi-heart-fill' : 'bi-heart'}"></i>
+        </button>
+      </div>
+      <div class="property-card-body">
+        <div class="property-card-cat">${p.category} &middot; ${p.code}</div>
+        <h3 class="property-card-title">${p.title}</h3>
+        <div class="property-card-loc"><i class="bi bi-geo-alt me-1"></i>${p.district}, ${p.city}</div>
+        <div class="property-card-price">${fmtRp(p.price)}</div>
+        <div class="property-card-specs">
+          <span><i class="bi bi-door-open me-1"></i>${p.kt} KT</span>
+          <span><i class="bi bi-droplet me-1"></i>${p.km} KM</span>
+          <span><i class="bi bi-aspect-ratio me-1"></i>LT ${p.lt}m&sup2;</span>
+          <span><i class="bi bi-building me-1"></i>LB ${p.lb}m&sup2;</span>
+        </div>
+      </div>
+    </article>
+  </div>`;
+}
+
+function toggleFav(id) {
+  const i = STATE.favorites.indexOf(id);
+  if (i >= 0) { STATE.favorites.splice(i, 1); showToast('Dihapus dari daftar favorit.'); }
+  else { STATE.favorites.push(id); showToast('Properti disimpan ke favorit.'); }
+  saveState(); render();
+}
+
+function switchTab(tab) {
+  STATE.tab = tab;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  render();
+}
+
+function quickCategory(cat) { STATE.filters.category = cat; switchTab('catalog'); }
+
+function applyHeroSearch(e) {
+  e.preventDefault();
+  STATE.filters.q = document.getElementById('heroQ').value.trim();
+  STATE.filters.city = document.getElementById('heroCity').value;
+  STATE.filters.category = document.getElementById('heroCat').value;
+  STATE.filters.maxPrice = document.getElementById('heroPrice').value;
+  switchTab('catalog');
+}
+
+function getFiltered() {
+  const f = STATE.filters;
+  let list = STATE.properties.filter(p => {
+    if (f.q && !(p.title + ' ' + p.city + ' ' + p.district + ' ' + p.code).toLowerCase().includes(f.q.toLowerCase())) return false;
+    if (f.city && p.city !== f.city) return false;
+    if (f.category && p.category !== f.category) return false;
+    if (f.status && p.status !== f.status) return false;
+    if (f.maxPrice && p.price > Number(f.maxPrice)) return false;
+    return true;
+  });
+  if (f.sort === 'price_asc') list.sort((a, b) => a.price - b.price);
+  else if (f.sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+  else if (f.sort === 'area_desc') list.sort((a, b) => b.lt - a.lt);
+  return list;
+}
+
+function renderHome() {
+  const cities = [...new Set(STATE.properties.map(p => p.city))].sort();
+  const avail = STATE.properties.filter(p => p.status === 'available').length;
+  const totalVal = STATE.properties.reduce((s, p) => s + p.price, 0);
+  return `
+  <section class="gj-hero">
+    <img src="./assets/images/properties/hero-estate.jpg" alt="Griya Jaya Estate" class="gj-hero-bg" />
+    <div class="gj-hero-overlay"></div>
+    <div class="container">
+      <div class="gj-hero-content">
+        <div class="gj-hero-kicker">Kurasi Hunian Eksklusif Indonesia</div>
+        <h1 class="gj-hero-title">Arsitektur Abadi untuk Kehidupan yang Bermakna.</h1>
+        <p class="gj-hero-lead">Temukan koleksi rumah mewah, villa tropis, dan hunian keluarga modern pilihan di Jakarta, BSD City, Bandung, hingga Bali — dilengkapi transparansi legalitas dan sistem pemesanan terintegrasi.</p>
+        <div class="d-flex flex-wrap gap-2 gap-sm-3">
+          <button onclick="switchTab('catalog')" class="btn btn-gj-brass px-3 px-sm-4 py-2 py-sm-3">Jelajahi Hunian <i class="bi bi-arrow-right ms-1"></i></button>
+          <button onclick="switchTab('kpr')" class="btn btn-gj-outline-light px-3 px-sm-4 py-2 py-sm-3">Simulasi KPR</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gj-search-dock">
+    <div class="container">
+      <form onsubmit="applyHeroSearch(event)" class="gj-search-card">
+        <div class="row g-2 g-lg-3 align-items-center">
+          <div class="col-12 col-lg-3 gj-search-field">
+            <label for="heroQ">Kata Kunci / Kawasan</label>
+            <input id="heroQ" type="text" class="form-control" placeholder="Menteng, Pondok Indah, Canggu..." />
+          </div>
+          <div class="col-6 col-lg-2 gj-search-field gj-search-divider ps-lg-4">
+            <label for="heroCity">Kota</label>
+            <select id="heroCity" class="form-select"><option value="">Semua Kota</option>${cities.map(c => `<option>${c}</option>`).join('')}</select>
+          </div>
+          <div class="col-6 col-lg-3 gj-search-field gj-search-divider ps-lg-4">
+            <label for="heroCat">Tipe Hunian</label>
+            <select id="heroCat" class="form-select"><option value="">Semua Tipe</option><option>Rumah Mewah</option><option>Villa Tropis</option><option>Rumah Minimalis</option><option>Cluster Modern</option><option>Townhouse</option></select>
+          </div>
+          <div class="col-7 col-lg-2 gj-search-field gj-search-divider ps-lg-4">
+            <label for="heroPrice">Batas Harga</label>
+            <select id="heroPrice" class="form-select"><option value="">Semua Harga</option><option value="5000000000">&le; Rp 5 Miliar</option><option value="10000000000">&le; Rp 10 Miliar</option><option value="20000000000">&le; Rp 20 Miliar</option><option value="40000000000">&le; Rp 40 Miliar</option></select>
+          </div>
+          <div class="col-5 col-lg-2 d-grid pt-2 pt-lg-0">
+            <button type="submit" class="btn btn-gj-primary py-2 py-lg-3 d-inline-flex align-items-center justify-content-center gap-1 text-nowrap px-2">
+              <i class="bi bi-search"></i><span>Temukan</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="py-4 py-md-5 my-2 my-md-3">
+    <div class="container">
+      <div class="row align-items-end justify-content-between mb-4 g-3">
+        <div class="col-lg-7">
+          <span class="eyebrow mb-1">Portofolio Pilihan</span>
+          <h2 class="section-title mb-2">Koleksi Hunian Unggulan</h2>
+          <p class="text-muted mb-0 small">Setiap kediaman dalam katalog Griya Jaya melalui kurasi ketat atas kualitas struktur bangunan, lokasi prestisius, serta kelengkapan legalitas sertifikat.</p>
+        </div>
+        <div class="col-lg-auto">
+          <button onclick="switchTab('catalog')" class="btn btn-gj-outline btn-sm px-3 py-2">Lihat Seluruh Katalog <i class="bi bi-arrow-right ms-1"></i></button>
+        </div>
+      </div>
+      <div class="row g-3 g-md-4">${STATE.properties.filter(p => p.featured).map(renderCard).join('')}</div>
+    </div>
+  </section>
+
+  <section class="py-4 py-md-5 bg-white border-top border-bottom">
+    <div class="container py-2 py-md-3">
+      <div class="row g-4 g-lg-5 align-items-center">
+        <div class="col-lg-6">
+          <div class="rounded overflow-hidden shadow-sm" style="aspect-ratio:4/3;">
+            <img src="./assets/images/properties/interior-living.jpg" alt="Interior Ruang Keluarga Griya Jaya" class="w-100 h-100 object-fit-cover" />
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <span class="eyebrow mb-2">Standar Griya Jaya</span>
+          <h2 class="section-title mb-3">Pengalaman Membeli Rumah yang Jernih, Terstruktur &amp; Personal.</h2>
+          <p class="text-muted mb-4">Menghubungkan calon pemilik hunian dengan penasihat properti berpengalaman melalui proses kurasi arsitektur, verifikasi legalitas, dan transaksi yang sepenuhnya transparan.</p>
+          <div class="border-top py-3 d-flex gap-3"><span class="font-serif fw-semibold" style="color:var(--gj-brass);">01</span><div><div class="fw-semibold small">Verifikasi Legalitas &amp; Sertifikat SHM</div><div class="small text-muted">Seluruh dokumen kepemilikan diaudit menyeluruh sebelum unit dipublikasikan.</div></div></div>
+          <div class="border-top py-3 d-flex gap-3"><span class="font-serif fw-semibold" style="color:var(--gj-brass);">02</span><div><div class="fw-semibold small">Pemesanan Unit &amp; Penerbitan SPR Digital</div><div class="small text-muted">Skema Cash Keras, Cash Bertahap, atau KPR lengkap dengan Surat Pemesanan Rumah siap cetak.</div></div></div>
+          <div class="border-top py-3 d-flex gap-3"><span class="font-serif fw-semibold" style="color:var(--gj-brass);">03</span><div><div class="fw-semibold small">Pendampingan KPR &amp; Private Viewing</div><div class="small text-muted">Jadwalkan kunjungan privat dan kalkulasikan angsuran KPR secara presisi.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gj-trust-band py-5">
+    <div class="container py-2">
+      <div class="row g-4 text-center text-md-start">
+        <div class="col-6 col-md-3"><div class="gj-trust-num tabular-nums">${shortRp(totalVal)}+</div><div class="small text-white-50 mt-1">Total Nilai Portofolio</div></div>
+        <div class="col-6 col-md-3"><div class="gj-trust-num tabular-nums">${avail} Unit</div><div class="small text-white-50 mt-1">Hunian Eksklusif Tersedia</div></div>
+        <div class="col-6 col-md-3"><div class="gj-trust-num tabular-nums">${cities.length} Kota</div><div class="small text-white-50 mt-1">Kawasan Prestisius</div></div>
+        <div class="col-6 col-md-3"><div class="gj-trust-num">100%</div><div class="small text-white-50 mt-1">Legalitas Terverifikasi</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-5 bg-white border-bottom">
+    <div class="container">
+      <div class="text-center mx-auto mb-4" style="max-width:560px;">
+        <span class="eyebrow mb-1">Tim Penasihat Properti</span>
+        <h2 class="section-title">Pendampingan Dedikasi Penuh</h2>
+      </div>
+      <div class="row g-3 g-md-4 justify-content-center">
+        <div class="col-md-4"><div class="gj-card p-4 text-center h-100"><div class="avatar-circle mx-auto mb-3 font-serif fs-5">GW</div><h3 class="h5 font-serif mb-1">Gunawan Wibisono</h3><div class="small text-muted mb-2">Managing Director &amp; Principal Advisor</div><div class="small fw-medium"><i class="bi bi-whatsapp text-success me-1"></i>0814-7712-0376</div><div class="small text-muted">pakgunz01@gmail.com</div></div></div>
+        <div class="col-md-4"><div class="gj-card p-4 text-center h-100"><div class="avatar-circle mx-auto mb-3 font-serif fs-5">CP</div><h3 class="h5 font-serif mb-1">Clarissa Prameswari</h3><div class="small text-muted mb-2">Senior Private Estates Advisor</div><div class="small fw-medium"><i class="bi bi-telephone me-1 text-muted"></i>+62 812 8801 4420</div><div class="small text-muted">clarissa@griyajaya.co.id</div></div></div>
+        <div class="col-md-4"><div class="gj-card p-4 text-center h-100"><div class="avatar-circle mx-auto mb-3 font-serif fs-5">RM</div><h3 class="h5 font-serif mb-1">Raka Mahendra</h3><div class="small text-muted mb-2">Luxury Residential Consultant</div><div class="small fw-medium"><i class="bi bi-telephone me-1 text-muted"></i>+62 813 7710 9920</div><div class="small text-muted">raka@griyajaya.co.id</div></div></div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderCatalog() {
+  const f = STATE.filters;
+  const list = getFiltered();
+  const cities = [...new Set(STATE.properties.map(p => p.city))].sort();
+  return `
+  <section class="gj-page-header">
+    <div class="container d-flex flex-wrap justify-content-between align-items-end gap-2">
+      <div>
+        <span class="eyebrow mb-1">Katalog Properti</span>
+        <h1 class="section-title mb-1">Koleksi Hunian Griya Jaya</h1>
+        <p class="small text-muted mb-0">Menampilkan <strong class="text-dark">${list.length} unit</strong> properti pilihan. Klik kartu rumah untuk galeri lengkap &amp; pemesanan SPR.</p>
+      </div>
+      <button onclick="STATE.filters={q:'',city:'',category:'',status:'',maxPrice:'',sort:'featured'}; render();" class="btn btn-gj-outline btn-sm">Reset Filter</button>
+    </div>
+  </section>
+
+  <section class="py-4 py-md-5">
+    <div class="container">
+      <div class="gj-card p-3 p-md-4 mb-4">
+        <div class="row g-2 align-items-end">
+          <div class="col-8 col-md-6 col-lg-3">
+            <label class="form-label d-none d-md-block small fw-semibold">Pencarian</label>
+            <input value="${f.q}" oninput="STATE.filters.q=this.value; render();" class="form-control" placeholder="Cari rumah, kawasan, kode..." />
+          </div>
+          <div class="col-4 d-md-none">
+            <button class="btn btn-gj-outline w-100 py-2 px-2 text-nowrap" type="button" data-bs-toggle="collapse" data-bs-target="#catCollapse"><i class="bi bi-sliders2 me-1"></i>Filter</button>
+          </div>
+          <div class="col-12 col-md-6 col-lg-9">
+            <div class="collapse d-md-block" id="catCollapse">
+              <div class="row g-2 pt-2 pt-md-0">
+                <div class="col-6 col-lg-3"><select onchange="STATE.filters.city=this.value; render();" class="form-select"><option value="">Semua Kota</option>${cities.map(c => `<option ${f.city===c?'selected':''}>${c}</option>`).join('')}</select></div>
+                <div class="col-6 col-lg-3"><select onchange="STATE.filters.category=this.value; render();" class="form-select"><option value="">Semua Tipe</option>${['Rumah Mewah','Villa Tropis','Rumah Minimalis','Cluster Modern','Townhouse'].map(c => `<option ${f.category===c?'selected':''}>${c}</option>`).join('')}</select></div>
+                <div class="col-6 col-lg-2"><select onchange="STATE.filters.maxPrice=this.value; render();" class="form-select"><option value="">Semua Harga</option><option value="5000000000" ${f.maxPrice==='5000000000'?'selected':''}>&le; 5 M</option><option value="10000000000" ${f.maxPrice==='10000000000'?'selected':''}>&le; 10 M</option><option value="20000000000" ${f.maxPrice==='20000000000'?'selected':''}>&le; 20 M</option><option value="40000000000" ${f.maxPrice==='40000000000'?'selected':''}>&le; 40 M</option></select></div>
+                <div class="col-6 col-lg-2"><select onchange="STATE.filters.status=this.value; render();" class="form-select"><option value="">Semua Status</option><option value="available" ${f.status==='available'?'selected':''}>Tersedia</option><option value="booked" ${f.status==='booked'?'selected':''}>Dipesan</option><option value="sold" ${f.status==='sold'?'selected':''}>Terjual</option></select></div>
+                <div class="col-12 col-lg-2"><select onchange="STATE.filters.sort=this.value; render();" class="form-select"><option value="featured" ${f.sort==='featured'?'selected':''}>Pilihan</option><option value="price_asc" ${f.sort==='price_asc'?'selected':''}>Termurah</option><option value="price_desc" ${f.sort==='price_desc'?'selected':''}>Termahal</option><option value="area_desc" ${f.sort==='area_desc'?'selected':''}>Terluas</option></select></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      ${list.length === 0
+        ? `<div class="gj-card p-5 text-center text-muted">Belum ada properti yang sesuai kriteria filter.</div>`
+        : `<div class="row g-3 g-md-4">${list.map(renderCard).join('')}</div>`}
+    </div>
+  </section>`;
+}
+
+function renderKpr() {
+  const k = STATE.kpr;
+  const res = calcKpr(k.price, k.dp, k.rate, k.tenor);
+  const circ = 2 * Math.PI * 52;
+  const dpLen = (res.dp / res.total) * circ;
+  const prLen = (res.principal / res.total) * circ;
+  const inLen = (res.interest / res.total) * circ;
+
+  let bal = res.principal, rows = '';
+  const r = k.rate / 100 / 12;
+  for (let y = 1; y <= k.tenor; y++) {
+    let yp = 0, yi = 0;
+    for (let m = 0; m < 12; m++) {
+      const intr = bal * r;
+      const prin = Math.min(bal, res.monthly - intr);
+      yi += intr; yp += prin; bal = Math.max(0, bal - prin);
+    }
+    rows += `<tr><td class="fw-medium">Tahun ke-${y}</td><td class="text-end tabular-nums">${fmtRp(yp)}</td><td class="text-end tabular-nums text-muted">${fmtRp(yi)}</td><td class="text-end tabular-nums fw-semibold">${fmtRp(bal)}</td></tr>`;
+  }
+
+  return `
+  <section class="gj-page-header">
+    <div class="container">
+      <span class="eyebrow mb-1">Perencanaan Finansial</span>
+      <h1 class="section-title mb-1">Simulasi KPR &amp; Amortisasi Pinjaman</h1>
+      <p class="small text-muted mb-0">Hitung proyeksi cicilan bulanan anuitas, komposisi DP vs pokok vs bunga, dan sisa pinjaman tahunan.</p>
+    </div>
+  </section>
+  <section class="py-4 py-md-5">
+    <div class="container">
+      <div class="row g-3 g-md-4">
+        <div class="col-lg-5">
+          <div class="gj-card p-3 p-sm-4 h-100">
+            <h2 class="h5 font-serif mb-3">Parameter Pembiayaan</h2>
+            <div class="mb-3">
+              <label class="form-label small fw-semibold">Pilih Unit Griya Jaya</label>
+              <select onchange="if(this.value){STATE.kpr.price=Number(this.value); render();}" class="form-select">
+                <option value="">— Harga Kustom —</option>
+                ${STATE.properties.filter(p=>p.status==='available').map(p=>`<option value="${p.price}" ${k.price===p.price?'selected':''}>${p.title} (${shortRp(p.price)})</option>`).join('')}
+              </select>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small mb-1"><span>Harga Properti</span><strong class="tabular-nums">${fmtRp(k.price)}</strong></div>
+              <input type="range" class="form-range" min="1500000000" max="40000000000" step="250000000" value="${k.price}" oninput="STATE.kpr.price=Number(this.value); render();" />
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small mb-1"><span>Uang Muka (DP)</span><strong class="text-success tabular-nums">${k.dp}% (${fmtRp(res.dp)})</strong></div>
+              <input type="range" class="form-range" min="10" max="60" step="5" value="${k.dp}" oninput="STATE.kpr.dp=Number(this.value); render();" />
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between small mb-1"><span>Jangka Waktu (Tenor)</span><strong class="tabular-nums">${k.tenor} Tahun (${k.tenor*12} bln)</strong></div>
+              <input type="range" class="form-range" min="5" max="30" step="1" value="${k.tenor}" oninput="STATE.kpr.tenor=Number(this.value); render();" />
+            </div>
+            <div>
+              <div class="d-flex justify-content-between small mb-1"><span>Suku Bunga Efektif (% / thn)</span><strong class="tabular-nums">${k.rate.toFixed(2)}%</strong></div>
+              <input type="range" class="form-range" min="3.5" max="12" step="0.25" value="${k.rate}" oninput="STATE.kpr.rate=Number(this.value); render();" />
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="gj-card p-4 text-white mb-4" style="background:linear-gradient(135deg,#133A2E 0%,#0C251D 100%);">
+            <div class="row align-items-center g-3">
+              <div class="col-sm-8">
+                <div class="small text-uppercase" style="letter-spacing:0.15em; color:#E7C896;">Estimasi Angsuran Bulanan</div>
+                <div class="font-serif fw-semibold tabular-nums my-1" style="font-size:clamp(1.85rem,4vw,2.7rem);">${fmtRp(res.monthly)}</div>
+                <div class="small text-white-50">Penghasilan minimal direkomendasikan: <strong class="text-white tabular-nums">${fmtRp(res.minIncome)}</strong>/bln</div>
+              </div>
+              <div class="col-sm-4 text-center">
+                <svg viewBox="0 0 140 140" style="width:128px;height:128px;transform:rotate(-90deg);">
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="18"/>
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="#E7C896" stroke-width="18" stroke-dasharray="${dpLen} ${circ}"/>
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-dasharray="${prLen} ${circ}" stroke-dashoffset="${-dpLen}"/>
+                  <circle cx="70" cy="70" r="52" fill="none" stroke="#53917B" stroke-width="18" stroke-dasharray="${inLen} ${circ}" stroke-dashoffset="${-(dpLen+prLen)}"/>
+                </svg>
+              </div>
+            </div>
+            <div class="row g-2 mt-3 pt-3 border-top border-secondary small">
+              <div class="col-4"><div class="text-white-50">Pokok KPR</div><strong class="tabular-nums">${shortRp(res.principal)}</strong></div>
+              <div class="col-4"><div class="text-white-50">Total Bunga</div><strong class="tabular-nums" style="color:#E7C896;">${shortRp(res.interest)}</strong></div>
+              <div class="col-4"><div class="text-white-50">Total Bayar</div><strong class="tabular-nums">${shortRp(res.total)}</strong></div>
+            </div>
+          </div>
+
+          <div class="gj-card overflow-hidden">
+            <div class="p-3 border-bottom d-flex justify-content-between align-items-center small"><strong>Jadwal Amortisasi Tahunan</strong><span class="text-muted">Metode Anuitas</span></div>
+            <div class="table-responsive" style="max-height:280px;overflow-y:auto;">
+              <table class="table gj-table table-sm mb-0">
+                <thead class="sticky-top"><tr><th>Tahun</th><th class="text-end">Pokok</th><th class="text-end">Bunga</th><th class="text-end">Sisa Pinjaman</th></tr></thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderAdmin() {
+  const activeTrx = STATE.transactions.filter(t => t.status !== 'cancelled');
+  const gmv = activeTrx.reduce((s, t) => s + t.price, 0);
+  const realized = STATE.transactions.filter(t => t.status === 'completed').reduce((s, t) => s + t.price, 0);
+  const avail = STATE.properties.filter(p => p.status === 'available').length;
+  const activeOrders = STATE.transactions.filter(t => ['pending','dp_verified','kpr_process'].includes(t.status)).length;
+
+  const months = {};
+  activeTrx.forEach(t => { const ym = t.date.slice(0, 7); months[ym] = (months[ym] || 0) + t.price / 1e9; });
+  const mKeys = Object.keys(months).sort();
+  const maxVal = Math.max(12, ...Object.values(months));
+
+  return `
+  <section class="gj-page-header">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>
+        <span class="eyebrow mb-1">Executive Portal</span>
+        <h1 class="section-title mb-0">Dashboard Manajemen Penjualan</h1>
+      </div>
+      <div class="d-flex gap-2">
+        <button onclick="openAddProperty()" class="btn btn-gj-primary btn-sm px-3 py-2 text-nowrap"><i class="bi bi-plus-lg me-1"></i>Tambah Unit</button>
+        <button onclick="if(confirm('Kembalikan data contoh ke kondisi awal?')){localStorage.removeItem('${STORAGE_KEY}'); location.reload();}" class="btn btn-gj-outline btn-sm px-2 py-2" title="Reset Data"><i class="bi bi-arrow-counterclockwise"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-4">
+    <div class="container">
+      <div class="row g-2 g-sm-3 mb-4">
+        <div class="col-6 col-xl-3"><div class="kpi-card"><div class="kpi-label">Nilai Transaksi</div><div class="kpi-val tabular-nums">${shortRp(gmv)}</div><div class="small text-muted">Lunas: <strong class="text-dark">${shortRp(realized)}</strong></div></div></div>
+        <div class="col-6 col-xl-3"><div class="kpi-card"><div class="kpi-label">Unit Tersedia</div><div class="kpi-val tabular-nums">${avail} <span class="fs-6 fw-normal text-muted">/ ${STATE.properties.length}</span></div><div class="small text-muted">Dipesan: ${STATE.properties.filter(p=>p.status==='booked').length} &middot; Terjual: ${STATE.properties.filter(p=>p.status==='sold').length}</div></div></div>
+        <div class="col-6 col-xl-3"><div class="kpi-card"><div class="kpi-label">Booking / KPR</div><div class="kpi-val tabular-nums">${activeOrders} <span class="fs-6 fw-normal text-muted">order</span></div><div class="small text-muted">Selesai: ${STATE.transactions.filter(t=>t.status==='completed').length} unit</div></div></div>
+        <div class="col-6 col-xl-3"><div class="kpi-card"><div class="kpi-label">Jadwal Survei</div><div class="kpi-val tabular-nums">${STATE.visits.length} <span class="fs-6 fw-normal text-muted">jadwal</span></div><div class="small text-muted">Private viewing aktif</div></div></div>
+      </div>
+
+      <div class="gj-card p-3 p-sm-4 mb-4">
+        <h2 class="h6 fw-semibold mb-1">Tren Nilai Penjualan Properti (Miliar Rp)</h2>
+        <div class="small text-muted mb-3">Grafik &amp; status katalog diperbarui otomatis saat ada pemesanan atau perubahan status transaksi.</div>
+        <div class="table-responsive">
+          <svg viewBox="0 0 600 185" style="width:100%;min-width:340px;height:185px;">
+            ${[0, 0.25, 0.5, 0.75, 1].map(f => {
+              const y = 152 - f * 124;
+              return `<line x1="50" y1="${y}" x2="585" y2="${y}" stroke="#121820" stroke-opacity="0.08"/>
+                      <text x="42" y="${y+4}" text-anchor="end" fill="#626B76" font-size="11">Rp ${Math.round(f*maxVal)}M</text>`;
+            }).join('')}
+            ${mKeys.map((ym, i) => {
+              const val = months[ym], barH = Math.max(10, (val / maxVal) * 124);
+              const step = 520 / Math.max(1, mKeys.length);
+              const x = 60 + i * step + (step - 52) / 2, y = 152 - barH;
+              return `<rect x="${x}" y="${y}" width="52" height="${barH}" rx="4" fill="#133A2E"/>
+                      <text x="${x+26}" y="${y-6}" text-anchor="middle" fill="#A9844F" font-weight="600" font-size="11">${val.toFixed(1)}M</text>
+                      <text x="${x+26}" y="172" text-anchor="middle" fill="#626B76" font-size="11">${ym}</text>`;
+            }).join('')}
+          </svg>
+        </div>
+      </div>
+
+      <div class="gj-card overflow-hidden">
+        <div class="p-3 p-sm-4 border-bottom"><h2 class="h6 fw-semibold mb-0">Transaksi Penjualan &amp; Sinkronisasi Unit</h2></div>
+        <div class="table-responsive">
+          <table class="table gj-table mb-0">
+            <thead><tr><th>Invoice</th><th>Pembeli &amp; Unit</th><th class="text-end">Harga Unit</th><th>Status</th><th class="text-end">SPR</th></tr></thead>
+            <tbody>
+              ${STATE.transactions.map(t => {
+                const p = STATE.properties.find(x => x.id === t.propId) || { title: 'Unit', code: '-' };
+                return `<tr>
+                  <td class="fw-semibold tabular-nums text-nowrap">${t.inv}<div class="small fw-normal text-muted">${t.date}</div></td>
+                  <td><div class="fw-medium">${t.buyer}</div><div class="small text-muted">${p.title} &middot; ${t.method}</div></td>
+                  <td class="text-end fw-semibold tabular-nums text-nowrap">${shortRp(t.price)}</td>
+                  <td>
+                    <select onchange="updateTrx(${t.id}, this.value)" class="form-select form-select-sm" style="min-width:155px;">
+                      <option value="pending" ${t.status==='pending'?'selected':''}>Menunggu Verifikasi</option>
+                      <option value="dp_verified" ${t.status==='dp_verified'?'selected':''}>DP Terverifikasi</option>
+                      <option value="kpr_process" ${t.status==='kpr_process'?'selected':''}>Proses KPR / Akad</option>
+                      <option value="completed" ${t.status==='completed'?'selected':''}>Lunas / Selesai</option>
+                      <option value="cancelled" ${t.status==='cancelled'?'selected':''}>Dibatalkan</option>
+                    </select>
+                  </td>
+                  <td class="text-end"><button onclick="openSpr(${t.id})" class="btn btn-sm btn-outline-dark"><i class="bi bi-printer"></i></button></td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function updateTrx(id, status) {
+  const t = STATE.transactions.find(x => x.id === id);
+  if (!t) return;
+  t.status = status;
+  const p = STATE.properties.find(x => x.id === t.propId);
+  if (p) {
+    if (status === 'completed') p.status = 'sold';
+    else if (['dp_verified','kpr_process'].includes(status)) p.status = 'booked';
+    else if (status === 'cancelled') p.status = 'available';
+  }
+  saveState();
+  showToast(`Status ${t.inv} diperbarui & status unit tersinkronisasi!`);
+  render();
+}
+
+function renderContact() {
+  return `
+  <section class="gj-page-header">
+    <div class="container">
+      <span class="eyebrow mb-1">Layanan Klien Privat</span>
+      <h1 class="section-title mb-1">Konsultasi &amp; Private Advisory</h1>
+      <p class="small text-muted mb-0">Hubungi langsung tim Griya Jaya untuk konsultasi pembelian rumah, legalitas SHM, dan pembiayaan KPR.</p>
+    </div>
+  </section>
+  <section class="py-4 py-md-5">
+    <div class="container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-5">
+          <div class="gj-card p-3 p-sm-4 p-md-5 h-100">
+            <span class="eyebrow mb-2">Kontak Utama</span>
+            <h2 class="h4 font-serif mb-1">Gunawan Wibisono</h2>
+            <div class="small text-muted mb-3">Managing Director &amp; Principal Advisor &middot; PT Griya Jaya Properti Nusantara</div>
+            <p class="small text-muted mb-4">Pacific Century Place, Lantai 28, Jl. Jend. Sudirman Kav. 52–53, SCBD, Jakarta Selatan 12190</p>
+            <div class="border-top pt-3 d-flex flex-column gap-3 small">
+              <div class="d-flex gap-3"><i class="bi bi-whatsapp text-success fs-5"></i><div><div class="text-muted">WhatsApp &amp; Telepon</div><a href="https://wa.me/6281477120376" target="_blank" rel="noopener" class="fw-semibold text-dark text-decoration-none">0814-7712-0376</a></div></div>
+              <div class="d-flex gap-3"><i class="bi bi-envelope text-success fs-5"></i><div><div class="text-muted">Email Resmi</div><a href="mailto:pakgunz01@gmail.com" class="fw-semibold text-dark text-decoration-none">pakgunz01@gmail.com</a></div></div>
+              <div class="d-flex gap-3"><i class="bi bi-clock text-success fs-5"></i><div><div class="text-muted">Jam Operasional</div><div class="fw-semibold">Senin – Minggu, 09:00 – 18:00 WIB</div></div></div>
+            </div>
+            <div class="mt-4 pt-3 border-top">
+              <a href="https://wa.me/6281477120376?text=Halo%20Pak%20Gunawan%2C%20saya%20ingin%20berkonsultasi%20properti%20Griya%20Jaya." target="_blank" rel="noopener" class="btn btn-gj-primary w-100 py-2"><i class="bi bi-whatsapp me-2"></i>Hubungi via WhatsApp</a>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="gj-card p-3 p-sm-4 p-md-5">
+            <span class="eyebrow mb-2">Formulir Pesan</span>
+            <h2 class="h4 font-serif mb-4">Kirim Permintaan Konsultasi</h2>
+            <form onsubmit="event.preventDefault(); this.reset(); showToast('Pesan konsultasi terkirim! Tim Gunawan Wibisono akan segera menghubungi Anda.');">
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label small fw-semibold">Nama Lengkap *</label><input required class="form-control" placeholder="Nama lengkap Anda"/></div>
+                <div class="col-md-6"><label class="form-label small fw-semibold">Email *</label><input type="email" required class="form-control" placeholder="nama@email.com"/></div>
+                <div class="col-md-6"><label class="form-label small fw-semibold">No. WhatsApp *</label><input required class="form-control" placeholder="0812..."/></div>
+                <div class="col-md-6"><label class="form-label small fw-semibold">Topik</label><select class="form-select"><option>Pembelian Hunian Pribadi</option><option>Konsultasi KPR</option><option>Permintaan Private Viewing</option></select></div>
+                <div class="col-12"><label class="form-label small fw-semibold">Pesan &amp; Kriteria *</label><textarea required rows="4" class="form-control" placeholder="Ceritakan kawasan pilihan atau anggaran Anda..."></textarea></div>
+                <div class="col-12"><button type="submit" class="btn btn-gj-primary px-4 py-2">Kirim Pesan Konsultasi <i class="bi bi-send ms-1"></i></button></div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function showModal(html) {
+  document.getElementById('gjModalContent').innerHTML = html;
+  if (!modalInst) modalInst = new bootstrap.Modal(document.getElementById('gjModal'));
+  modalInst.show();
+}
+
+function openDetail(id) {
+  const p = STATE.properties.find(x => x.id === id);
+  if (!p) return;
+  const kpr = calcKpr(p.price, 20, 6.75, 15);
+  const bf = p.price >= 10e9 ? 50000000 : 25000000;
+  showModal(`
+  <div class="modal-header border-bottom">
+    <div>
+      <div class="d-flex flex-wrap align-items-center gap-2 mb-1">${badgeHtml(p.status)} <span class="gj-tag-dark">${p.category}</span> <span class="small text-muted">${p.code}</span></div>
+      <h2 class="modal-title h4 font-serif mb-0">${p.title}</h2>
+    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+  </div>
+  <div class="modal-body p-3 p-sm-4">
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="rounded overflow-hidden mb-2" style="aspect-ratio:16/10;background:#E9E6DF;">
+          <img id="detMain" src="${p.gallery[0]}" class="w-100 h-100 object-fit-cover" alt="${p.title}" />
+        </div>
+        <div class="row g-2 mb-3">
+          ${p.gallery.map(s => `<div class="col-3"><img src="${s}" onclick="document.getElementById('detMain').src='${s}'" class="w-100 rounded object-fit-cover" style="aspect-ratio:4/3;cursor:pointer;border:2px solid transparent;" onmouseover="this.style.borderColor='#133A2E'" onmouseout="this.style.borderColor='transparent'"/></div>`).join('')}
+        </div>
+        <div class="row g-2 mb-3 text-center small">
+          <div class="col-4 col-sm-2"><div class="p-2 rounded border"><div class="text-muted" style="font-size:0.65rem;">LT</div><strong>${p.lt}m&sup2;</strong></div></div>
+          <div class="col-4 col-sm-2"><div class="p-2 rounded border"><div class="text-muted" style="font-size:0.65rem;">LB</div><strong>${p.lb}m&sup2;</strong></div></div>
+          <div class="col-4 col-sm-2"><div class="p-2 rounded border"><div class="text-muted" style="font-size:0.65rem;">Kamar</div><strong>${p.kt}KT/${p.km}KM</strong></div></div>
+          <div class="col-4 col-sm-2"><div class="p-2 rounded border"><div class="text-muted" style="font-size:0.65rem;">Carport</div><strong>${p.carport}</strong></div></div>
+          <div class="col-4 col-sm-2"><div class="p-2 rounded border"><div class="text-muted" style="font-size:0.65rem;">Legalitas</div><strong>${p.cert}</strong></div></div>
+          <div class="col-4 col-sm-2"><div class="p-2 rounded border"><div class="text-muted" style="font-size:0.65rem;">Listrik</div><strong>${p.watt}VA</strong></div></div>
+        </div>
+        <p class="small text-muted mb-2"><i class="bi bi-geo-alt text-success me-1"></i>${p.address}</p>
+        <p class="small mb-3">${p.desc}</p>
+        <div class="d-flex flex-wrap gap-1">${p.features.map(ft => `<span class="badge bg-light text-dark border fw-normal py-2 px-2"><i class="bi bi-check2-circle text-success me-1"></i>${ft}</span>`).join('')}</div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="p-3 rounded text-white mb-3" style="background:var(--gj-forest);">
+          <div class="small text-uppercase" style="letter-spacing:0.12em;color:#E7C896;">Harga Penawaran</div>
+          <div class="font-serif fs-3 fw-semibold tabular-nums">${fmtRp(p.price)}</div>
+          <div class="small text-white-50 mt-1 pt-2 border-top border-secondary">Estimasi KPR (DP 20%, 15 thn): <strong style="color:#E7C896;" class="tabular-nums">${fmtRp(kpr.monthly)}/bln</strong></div>
+        </div>
+
+        ${p.status === 'sold'
+          ? `<div class="p-4 rounded border text-center small text-muted mb-3">Unit telah terjual. Hubungi Gunawan Wibisono untuk unit serupa.</div>`
+          : `<form onsubmit="bookUnit(event,${p.id})" class="p-3 rounded border bg-light mb-3">
+              <div class="fw-semibold small mb-1">Pesan Unit &amp; Terbitkan SPR</div>
+              <div class="small text-muted mb-2">Booking Fee: <strong class="text-dark">${fmtRp(bf)}</strong></div>
+              <input id="bName" required class="form-control form-control-sm mb-2" placeholder="Nama Lengkap Pembeli *" />
+              <input id="bPhone" required class="form-control form-control-sm mb-2" placeholder="No. WhatsApp *" />
+              <select id="bMethod" class="form-select form-select-sm mb-3">
+                <option value="KPR Bank">KPR Bank (Cicilan Bulanan)</option>
+                <option value="Cash Keras">Cash Keras (Tunai Penuh)</option>
+                <option value="Cash Bertahap">Cash Bertahap 24x</option>
+              </select>
+              <button type="submit" class="btn btn-gj-primary btn-sm w-100 py-2">Ajukan Pemesanan Unit</button>
+            </form>`}
+
+        <a href="https://wa.me/6281477120376?text=${encodeURIComponent('Halo Pak Gunawan, saya tertarik dengan properti ' + p.title + ' (' + p.code + ').')}" target="_blank" rel="noopener" class="btn btn-gj-outline btn-sm w-100 py-2">
+          <i class="bi bi-whatsapp text-success me-1"></i>Tanya Gunawan Wibisono (0814-7712-0376)
+        </a>
+      </div>
+    </div>
+  </div>`);
+}
+
+function bookUnit(e, propId) {
+  e.preventDefault();
+  const p = STATE.properties.find(x => x.id === propId);
+  const trx = {
+    id: Date.now(),
+    inv: 'INV-GJ-' + new Date().toISOString().slice(0,10).replace(/-/g,'') + '-' + Math.floor(100+Math.random()*899),
+    propId: p.id,
+    buyer: document.getElementById('bName').value.trim(),
+    phone: document.getElementById('bPhone').value.trim(),
+    method: document.getElementById('bMethod').value,
+    price: p.price,
+    booking: p.price >= 10e9 ? 50000000 : 25000000,
+    status: 'pending',
+    date: new Date().toISOString().slice(0,10)
+  };
+  STATE.transactions.unshift(trx);
+  p.status = 'booked';
+  saveState();
+  showToast(`SPR ${trx.inv} berhasil diterbitkan!`);
+  render();
+  openSpr(trx.id);
+}
+
+function openSpr(trxId) {
+  const t = STATE.transactions.find(x => x.id === trxId);
+  if (!t) return;
+  const p = STATE.properties.find(x => x.id === t.propId) || { title: '-', code: '-', address: '-', cert: 'SHM' };
+  showModal(`
+  <div class="modal-header no-print">
+    <h5 class="modal-title font-serif">Surat Pemesanan Rumah (SPR)</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+  </div>
+  <div class="modal-body p-4 p-md-5">
+    <div class="d-flex flex-wrap justify-content-between border-bottom pb-3 mb-4 gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <img src="./assets/images/logo-griya-jaya.svg" width="40" height="40" alt="Logo"/>
+        <div><div class="font-serif fs-5 fw-semibold lh-1">Griya Jaya Realty</div><div class="small text-muted">Gunawan Wibisono &middot; 0814-7712-0376 &middot; pakgunz01@gmail.com</div></div>
+      </div>
+      <div class="text-md-end">
+        <div class="fw-bold tabular-nums">${t.inv}</div>
+        <div class="small text-muted">${t.date}</div>
+        ${badgeHtml(t.status)}
+      </div>
+    </div>
+    <div class="row g-3 mb-4 small">
+      <div class="col-md-6"><div class="p-3 rounded border"><div class="eyebrow mb-1">Pembeli</div><div class="fw-semibold">${t.buyer}</div><div class="text-muted">${t.phone}</div></div></div>
+      <div class="col-md-6"><div class="p-3 rounded border"><div class="eyebrow mb-1">Unit Properti</div><div class="fw-semibold">${p.title} (${p.code})</div><div class="text-muted">${p.address} &middot; ${p.cert}</div></div></div>
+    </div>
+    <table class="table table-bordered small mb-4">
+      <tr><td>Harga Kesepakatan (${t.method})</td><td class="text-end fw-semibold tabular-nums">${fmtRp(t.price)}</td></tr>
+      <tr><td>Tanda Jadi (Booking Fee)</td><td class="text-end fw-semibold text-success tabular-nums">${fmtRp(t.booking)}</td></tr>
+    </table>
+    <div class="d-flex flex-wrap gap-2 no-print">
+      <button onclick="window.print()" class="btn btn-gj-primary btn-sm px-4"><i class="bi bi-printer me-1"></i>Cetak / PDF</button>
+      <button onclick="modalInst.hide(); switchTab('admin');" class="btn btn-gj-outline btn-sm">Lihat di Panel Manajemen</button>
+    </div>
+  </div>`);
+}
+
+function openAddProperty() {
+  showModal(`
+  <div class="modal-header"><h5 class="modal-title font-serif">Tambah Unit Properti Baru</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+  <form onsubmit="addProperty(event)">
+    <div class="modal-body p-4">
+      <div class="row g-3">
+        <div class="col-md-6"><label class="form-label small fw-semibold">Nama Properti *</label><input id="npTitle" required class="form-control" placeholder="Senopati Private Residence"/></div>
+        <div class="col-md-6"><label class="form-label small fw-semibold">Kategori</label><select id="npCat" class="form-select"><option>Rumah Mewah</option><option>Villa Tropis</option><option>Rumah Minimalis</option><option>Cluster Modern</option><option>Townhouse</option></select></div>
+        <div class="col-md-4"><label class="form-label small fw-semibold">Kota *</label><input id="npCity" required value="Jakarta Selatan" class="form-control"/></div>
+        <div class="col-md-4"><label class="form-label small fw-semibold">Kawasan *</label><input id="npDist" required placeholder="Senopati" class="form-control"/></div>
+        <div class="col-md-4"><label class="form-label small fw-semibold">Harga (Rp) *</label><input id="npPrice" type="number" required value="12500000000" step="100000000" class="form-control"/></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-gj-outline btn-sm" data-bs-dismiss="modal">Batal</button>
+      <button type="submit" class="btn btn-gj-primary btn-sm px-4">Publikasikan Unit</button>
+    </div>
+  </form>`);
+}
+
+function addProperty(e) {
+  e.preventDefault();
+  const n = STATE.properties.length + 1;
+  const city = document.getElementById('npCity').value.trim();
+  const dist = document.getElementById('npDist').value.trim();
+  STATE.properties.unshift({
+    id: Date.now(), code: 'GJ-2026-0' + (n < 10 ? '0' + n : n),
+    title: document.getElementById('npTitle').value.trim(), category: document.getElementById('npCat').value,
+    status: 'available', featured: true, price: Number(document.getElementById('npPrice').value),
+    city, district: dist, address: dist + ', ' + city, lt: 280, lb: 350, kt: 4, km: 4, carport: 2, floors: 2, cert: 'SHM', watt: 11000, facing: 'Utara',
+    img: './assets/images/properties/bsd-japandi.jpg',
+    gallery: ['./assets/images/properties/bsd-japandi.jpg', './assets/images/properties/interior-living.jpg', './assets/images/properties/interior-kitchen.jpg'],
+    desc: 'Hunian eksklusif baru dalam kurasi Griya Jaya Realty dengan legalitas SHM lengkap dan kualitas bangunan modern.',
+    features: ['SHM Terverifikasi', 'Smart Home', 'Carport 2 Mobil', 'Keamanan 24 Jam']
+  });
+  saveState(); modalInst.hide();
+  showToast('Unit baru berhasil dipublikasikan!');
+  render();
+}
+
+function render() {
+  document.querySelectorAll('[data-nav]').forEach(b => b.classList.toggle('active', b.dataset.nav === STATE.tab));
+  const root = document.getElementById('appRoot');
+  if (STATE.tab === 'home') root.innerHTML = renderHome();
+  else if (STATE.tab === 'catalog') root.innerHTML = renderCatalog();
+  else if (STATE.tab === 'kpr') root.innerHTML = renderKpr();
+  else if (STATE.tab === 'admin') root.innerHTML = renderAdmin();
+  else root.innerHTML = renderContact();
+}
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none" role="img" aria-label="Logo Griya Jaya">
+  <!-- Deep Heritage Forest Architectural Badge -->
+  <rect x="1" y="1" width="46" height="46" rx="7" fill="#133A2E" stroke="#C6A472" stroke-width="1.4"/>
+
+  <!-- 2D Minimalist Luxury Modern House Silhouette -->
+  <!-- Main Pitched Roof -->
+  <path d="M8.5 23.5L22.5 11.5L36.5 23.5" stroke="#E7C896" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Secondary Architectural Wing Roof -->
+  <path d="M30.5 18.2V14.5H34.2V21.3" stroke="#C6A472" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Main Structure Walls -->
+  <path d="M12.5 21.5V35.5H32.5V21.5" stroke="#E7C896" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Modern Side Terrace Wing -->
+  <path d="M32.5 25.5H38.5V35.5H32.5" stroke="#C6A472" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Centered Architectural Entrance Door -->
+  <path d="M19.5 35.5V28.2C19.5 26.9 20.5 26 21.8 26H23.2C24.5 26 25.5 26.9 25.5 28.2V35.5" stroke="#E7C896" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- Upper Gable Window Accent -->
+  <rect x="20.4" y="18.2" width="4.2" height="4.2" rx="0.6" stroke="#C6A472" stroke-width="1.3"/>
+  <!-- Ground Architectural Baseline -->
+  <line x1="7.5" y1="35.5" x2="40.5" y2="35.5" stroke="#E7C896" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
