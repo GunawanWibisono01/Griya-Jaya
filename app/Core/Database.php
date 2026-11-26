@@ -28,14 +28,29 @@ class Database
         ];
 
         if ($cfg['driver'] === 'mysql') {
+            $charset = $cfg['charset'] ?? 'utf8mb4';
             $dsn = sprintf(
                 'mysql:host=%s;port=%d;dbname=%s;charset=%s',
                 $cfg['host'],
                 $cfg['port'],
                 $cfg['database'],
-                $cfg['charset'] ?? 'utf8mb4'
+                $charset
             );
-            self::$pdo = new PDO($dsn, $cfg['username'], $cfg['password'], $options);
+            try {
+                self::$pdo = new PDO($dsn, $cfg['username'], $cfg['password'], $options);
+            } catch (PDOException $e) {
+                $dbName = (string) $cfg['database'];
+                // Auto-create database (e.g. griya_db) if MySQL reports Unknown database (1049)
+                if ((int) ($e->errorInfo[1] ?? 0) === 1049 && preg_match('/^[a-zA-Z0-9_]+$/', $dbName)) {
+                    $serverDsn = sprintf('mysql:host=%s;port=%d;charset=%s', $cfg['host'], $cfg['port'], $charset);
+                    $tmpPdo = new PDO($serverDsn, $cfg['username'], $cfg['password'], $options);
+                    $tmpPdo->exec("CREATE DATABASE IF NOT EXISTS `{$dbName}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+                    $tmpPdo = null;
+                    self::$pdo = new PDO($dsn, $cfg['username'], $cfg['password'], $options);
+                } else {
+                    throw $e;
+                }
+            }
         } else {
             $dir = dirname($cfg['path']);
             if (!is_dir($dir)) {

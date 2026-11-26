@@ -3,11 +3,11 @@
 -- Standalone MySQL 8.0+ Reference Schema (Auto-migrated by database/bootstrap.php)
 -- ============================================================================
 
-CREATE DATABASE IF NOT EXISTS griya_jaya
+CREATE DATABASE IF NOT EXISTS griya_db
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE griya_jaya;
+USE griya_db;
 
 CREATE TABLE IF NOT EXISTS users (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

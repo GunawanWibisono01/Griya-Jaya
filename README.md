@@ -117,11 +117,15 @@ Repository ini sudah dilengkapi `Dockerfile`, `docker-entrypoint.sh`, `railway.j
 3. Railway akan otomatis mendeteksi `Dockerfile` dan `railway.json`, membuild container PHP 8.3 + Apache, lalu menjalankan aplikasi dengan database **SQLite** yang langsung terisi data contoh!
 4. Klik **Settings → Networking → Generate Domain** untuk mendapatkan URL publik `https://...up.railway.app`.
 
-### Opsi B — Deploy dengan Database MySQL Railway (Direkomendasikan untuk Produksi)
-1. Di dalam Project Railway yang sama, klik **+ New → Database → Add MySQL**.
-2. Pada service aplikasi **Griya-Jaya**, masuk ke tab **Variables** lalu klik **Add Reference** (atau salin variabel) dari service MySQL:
-   - `MYSQL_URL` = `${{MySQL.MYSQL_URL}}` *(cukup 1 variabel ini saja!)*
-3. Railway akan otomatis redeploy, lalu `database/bootstrap.php` langsung membuat seluruh tabel di MySQL Railway dan mengisi data awal secara otomatis!
+### Opsi B — Deploy dengan Database MySQL Railway (`griya_db`) — Direkomendasikan
+1. Di dalam Project Railway yang sama, klik **+ New → Database → Add MySQL** (atau hubungkan ke MySQL yang sudah memiliki database `griya_db`).
+2. Pada service aplikasi **Griya-Jaya**, masuk ke tab **Variables** lalu tambahkan:
+   - `MYSQL_URL` = `${{MySQL.MYSQL_URL}}`
+   - `DB_DATABASE` = `griya_db`
+3. Railway akan otomatis redeploy, lalu `database/bootstrap.php` langsung membuat seluruh tabel di database `griya_db` dan mengisi data properti awal secara otomatis!
+
+### Koneksi MySQL Lokal (XAMPP / Laragon)
+Salin `.env.example` menjadi `.env`, pastikan database `griya_db` sudah dibuat di phpMyAdmin/MySQL, lalu jalankan aplikasi — seluruh tabel & data awal otomatis dibuat saat halaman pertama dibuka (atau impor manual lewat [`database/schema_mysql.sql`](database/schema_mysql.sql)).
 
 ---
 
